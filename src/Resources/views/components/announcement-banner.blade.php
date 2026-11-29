@@ -9,11 +9,12 @@ $announcements = Announcement::active()->get()->filter(function ($a) use ($userI
     // Check if dismissed
     if ($a->isDismissedBy($userId)) return false;
 
-    // Check role targeting
+    // Check role targeting (stored as comma-separated string)
     $roles = $a->target_roles;
     if (!empty($roles)) {
+        $roleList = is_string($roles) ? array_filter(explode(',', $roles)) : (array) $roles;
         $user = Auth::user();
-        if ($user && !$user->hasAnyRole($roles)) return false;
+        if ($user && !empty($roleList) && !$user->hasAnyRole($roleList)) return false;
     }
 
     // Check company targeting (single company ID or null for all)
