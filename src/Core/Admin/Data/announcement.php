@@ -86,15 +86,10 @@ return [
         'target_companies' => [
             'display' => 'inline',
             'fillable' => true,
-            'field_type' => 'checkbox',
-            'multiSelect' => true,
+            'field_type' => 'string',
             'label' => 'Target Companies',
             'validation' => 'nullable',
-            'help_text' => 'Select specific companies, or leave empty for all companies',
-            'options' => [
-                'model' => 'QuickerFaster\\UILibrary\\Core\\Organization\\Models\\Company',
-                'column' => 'name',
-            ],
+            'help_text' => 'Comma-separated company IDs, e.g. "1,2,3". Leave empty for all companies.',
         ],
         'created_at' => [
             'display' => 'inline',

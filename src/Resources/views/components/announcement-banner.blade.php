@@ -16,11 +16,12 @@ $announcements = Announcement::active()->get()->filter(function ($a) use ($userI
         if ($user && !$user->hasAnyRole($roles)) return false;
     }
 
-    // Check company targeting
-    $companies = $a->target_companies;
+    // Check company targeting (stored as comma-separated IDs)
+    $companies = $a->getRawOriginal('target_companies');
     if (!empty($companies)) {
+        $companyIds = is_string($companies) ? array_map('intval', explode(',', $companies)) : (array) $companies;
         $userCompanyId = Auth::user()->company_id ?? null;
-        if (!in_array($userCompanyId, $companies)) return false;
+        if (!in_array($userCompanyId, $companyIds)) return false;
     }
 
     return true;
@@ -31,7 +32,7 @@ $announcements = Announcement::active()->get()->filter(function ($a) use ($userI
     @php
         $severity = Announcement::SEVERITIES[$announcement->severity] ?? Announcement::SEVERITIES['info'];
     @endphp
-    <div class="announcement-banner alert alert-{{ $severity['color'] }} rounded-0 mb-0 py-2 px-3 d-flex align-items-center justify-content-between border-0"
+    <div class="announcement-banner alert alert-{{ $severity['color'] }} mt-3 rounded-0 mb-0 py-2 px-3 d-flex align-items-center justify-content-between border-0"
          style="border-bottom: 1px solid rgba(0,0,0,0.05);"
          data-announcement-id="{{ $announcement->id }}">
         <div class="d-flex align-items-center">
