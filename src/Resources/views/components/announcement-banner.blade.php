@@ -18,10 +18,11 @@ $announcements = Announcement::active()->get()->filter(function ($a) use ($userI
     }
 
     // Check company targeting (single company ID or null for all)
+    // Uses session('current_company_id') which is set by the company switcher
     $targetCompanyId = $a->target_companies;
     if (!empty($targetCompanyId)) {
-        $userCompanyId = Auth::user()->company_id ?? null;
-        if ((int) $userCompanyId !== (int) $targetCompanyId) return false;
+        $userCompanyId = session('current_company_id') ?? Auth::user()->company_id ?? null;
+        if ($userCompanyId && (int) $userCompanyId !== (int) $targetCompanyId) return false;
     }
 
     return true;
