@@ -614,10 +614,27 @@
     function initFlatpickrOnElement(el) {
         if (typeof flatpickr === 'undefined') return;
         if (el._flatpickr) return;
-        var config = {};
+
+        // Datetimepicker config
+        if (el.matches && el.matches('[data-datetimepicker]')) {
+            flatpickr(el, {
+                enableTime: true,
+                dateFormat: 'Y-m-d H:i',
+                time_24hr: true,
+                allowInput: true,
+                utc: true,
+            });
+            return;
+        }
+
+        // Datepicker config
+        var config = {
+            dateFormat: 'Y-m-d',
+            allowInput: true,
+        };
         var calendarConfig = el.getAttribute('data-calendar-config');
         if (calendarConfig) {
-            try { config = JSON.parse(calendarConfig); } catch (e) {}
+            try { var extra = JSON.parse(calendarConfig); Object.assign(config, extra); } catch (e) {}
         }
         flatpickr(el, config);
     }
