@@ -52,6 +52,7 @@ return [
             'field_type' => 'datetimepicker',
             'label' => 'Starts At',
             'validation' => 'nullable|date',
+            'hint' => 'Timezone: ' . config('app.timezone', 'UTC') . '. Leave empty for immediate start.',
         ],
         'ends_at' => [
             'display' => 'inline',
@@ -59,6 +60,7 @@ return [
             'field_type' => 'datetimepicker',
             'label' => 'Ends At',
             'validation' => 'nullable|date|after_or_equal:starts_at',
+            'hint' => 'Timezone: ' . config('app.timezone', 'UTC') . '. Leave empty for indefinite.',
         ],
         'target_roles' => [
             'display' => 'inline',
