@@ -234,6 +234,7 @@ return [
                 '1' => 'subject',
                 '2' => 'description',
                 '3' => 'is_anonymous',
+                '4' => 'user_id',
             ],
         ],
         'resolution' => [
@@ -243,6 +244,8 @@ return [
             'fields' => [
                 '0' => 'status',
                 '1' => 'admin_notes',
+                '2' => 'resolved_by',
+                '3' => 'resolved_at',
             ],
         ],
     ],
