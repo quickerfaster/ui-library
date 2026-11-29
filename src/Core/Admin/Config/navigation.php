@@ -215,6 +215,15 @@ return [
                 'order' => 1,
                 'page_title' => NULL,
             ],
+            [
+                'key' => 'announcement',
+                'label' => 'Announcements',
+                'icon' => 'fas fa-bullhorn',
+                'route' => '/admin/announcements',
+                'permission' => 'view_announcement',
+                'order' => 2,
+                'page_title' => NULL,
+            ],
         ],
         'Workflows' => [
             [
