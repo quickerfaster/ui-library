@@ -20,6 +20,11 @@ class DatetimepickerField implements FieldType
 
     public function renderForm($value = null): string
     {
+        // Convert UTC to app timezone for display in the form
+        if ($value instanceof \Carbon\Carbon) {
+            $value = $value->copy()->setTimezone(config('app.timezone', 'UTC'))->format('Y-m-d H:i');
+        }
+
         return $this->renderBlade('qf::components.fields.datetimepicker', [
             'field' => $this,
             'value' => $value,

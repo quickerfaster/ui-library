@@ -593,6 +593,19 @@
 
             flatpickr(el, config);
         });
+
+        // Initialize datetimepickers with time selection and UTC conversion
+        document.querySelectorAll('[data-datetimepicker]').forEach(function (el) {
+            if (el._flatpickr) return;
+
+            flatpickr(el, {
+                enableTime: true,
+                dateFormat: 'Y-m-d H:i',
+                time_24hr: true,
+                allowInput: true,
+                utc: true,  // Display in local time, submit in UTC
+            });
+        });
     }
 
     // Initialize a single element with flatpickr (idempotent).

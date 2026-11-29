@@ -21,6 +21,29 @@ class Announcement extends Model
         'created_by' => 'integer',
     ];
 
+    /**
+     * Mutator: parse datetime strings in the app's timezone and store as UTC.
+     */
+    public function setStartsAtAttribute($value): void
+    {
+        if (is_string($value) && !empty($value)) {
+            $this->attributes['starts_at'] = \Carbon\Carbon::parse($value, config('app.timezone', 'UTC'))
+                ->setTimezone('UTC')->format('Y-m-d H:i:s');
+        } else {
+            $this->attributes['starts_at'] = $value;
+        }
+    }
+
+    public function setEndsAtAttribute($value): void
+    {
+        if (is_string($value) && !empty($value)) {
+            $this->attributes['ends_at'] = \Carbon\Carbon::parse($value, config('app.timezone', 'UTC'))
+                ->setTimezone('UTC')->format('Y-m-d H:i:s');
+        } else {
+            $this->attributes['ends_at'] = $value;
+        }
+    }
+
     public const SEVERITIES = [
         'info'     => ['label' => 'Information', 'color' => 'primary',   'icon' => 'fas fa-info-circle'],
         'warning'  => ['label' => 'Warning',     'color' => 'warning',   'icon' => 'fas fa-exclamation-triangle'],

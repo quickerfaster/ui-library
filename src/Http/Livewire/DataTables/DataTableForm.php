@@ -700,7 +700,14 @@ protected function isAllCompaniesMode(): bool
                 $value = $record->$field;
                 // ✅ Convert date fields to string in Y-m-d format
                 if (isset($definition['field_type']) && in_array($definition['field_type'], ['date', 'datepicker', 'datetimepicker'])) {
-                    $this->fields[$field] = $value instanceof \Carbon\Carbon ? $value->format('Y-m-d\TH:i') : $value;
+                    if ($definition['field_type'] === 'datetimepicker') {
+                        // Convert UTC to app timezone for display in the form
+                        $this->fields[$field] = $value instanceof \Carbon\Carbon
+                            ? $value->copy()->setTimezone(config('app.timezone', 'UTC'))->format('Y-m-d H:i')
+                            : $value;
+                    } else {
+                        $this->fields[$field] = $value instanceof \Carbon\Carbon ? $value->format('Y-m-d') : $value;
+                    }
                 } else {
                     if ($definition['field_type'] != 'password')
                         $this->fields[$field] = $value;
