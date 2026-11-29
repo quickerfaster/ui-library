@@ -15,6 +15,7 @@ use QuickerFaster\UILibrary\Widgets\ProgressWidgetProcessor;
 use QuickerFaster\UILibrary\Widgets\TrendWidgetProcessor;
 use QuickerFaster\UILibrary\Widgets\GroupedListWidgetProcessor;
 use QuickerFaster\UILibrary\Widgets\QuickActionsWidgetProcessor;
+use QuickerFaster\UILibrary\Widgets\PulseSurveyWidgetProcessor;
 
 class WidgetProcessor
 {
@@ -33,6 +34,7 @@ class WidgetProcessor
         'profile_header' => ProfileHeaderWidgetProcessor::class,
         'quick_actions' => QuickActionsWidgetProcessor::class,
         'analytics'   => AnalyticsWidgetProcessor::class,
+        'pulse_survey' => PulseSurveyWidgetProcessor::class,
 
         // 'team_whos_out' removed — moved to consuming app's Leave module
         // as part of library boundary cleanup (2026-09-28). The consuming

@@ -374,6 +374,7 @@ class UILibraryServiceProvider extends ServiceProvider
         // Misc
         Livewire::component('qf.drawer', \QuickerFaster\UILibrary\Http\Livewire\Drawer::class);
         Livewire::component('qf.feedback-form', \QuickerFaster\UILibrary\Http\Livewire\FeedbackForm::class);
+        Livewire::component('qf.pulse-survey', \QuickerFaster\UILibrary\Http\Livewire\PulseSurvey::class);
         Livewire::component('qf.filter-panel', \QuickerFaster\UILibrary\Http\Livewire\FilterPanel::class);
         Livewire::component('qf.search-panel', \QuickerFaster\UILibrary\Http\Livewire\SearchPanel::class);
         Livewire::component('qf.collapsible', \QuickerFaster\UILibrary\Http\Livewire\Collapsible::class);
