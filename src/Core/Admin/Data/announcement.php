@@ -67,7 +67,7 @@ return [
             'multiSelect' => true,
             'label' => 'Target Roles',
             'validation' => 'nullable',
-            'help_text' => 'Select specific roles, or leave empty for all roles',
+            'hint' => 'Select specific roles, or leave empty for all roles',
             'options' => [
                 'super_admin'   => 'Super Admin',
                 'admin'         => 'Admin',
@@ -89,7 +89,7 @@ return [
             'field_type' => 'select',
             'label' => 'Target Company',
             'validation' => 'nullable|integer|exists:companies,id',
-            'help_text' => 'Select a specific company, or leave empty for all companies',
+            'hint' => 'Leave empty to show this announcement to all companies',
             'options' => [
                 'model' => 'QuickerFaster\\UILibrary\\Core\\Organization\\Models\\Company',
                 'column' => 'name',
