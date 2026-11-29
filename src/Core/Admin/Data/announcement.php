@@ -41,7 +41,7 @@ return [
         'is_active' => [
             'display' => 'inline',
             'fillable' => true,
-            'field_type' => 'checkbox',
+            'field_type' => 'boolcheckbox',
             'label' => 'Active',
             'validation' => 'boolean',
             'filterable' => true,
