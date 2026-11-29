@@ -30,6 +30,7 @@ class Wizard extends Component
      */
     public array $presetData = [];
 
+    public bool $feedbackSubmitted = false;
 
     protected $listeners = [
         'stepFormSaved' => 'handleStepFormSaved',
@@ -415,6 +416,28 @@ class Wizard extends Component
         ]);
     }
 
+
+    public function submitFeedback(string $sentiment): void
+    {
+        if ($this->feedbackSubmitted) {
+            return;
+        }
+
+        $category = $sentiment === 'positive' ? 'suggestion' : 'issue';
+        $label = $sentiment === 'positive' ? '👍 Positive' : '👎 Negative';
+
+        \QuickerFaster\UILibrary\Models\UserFeedback::create([
+            'user_id'      => auth()->id(),
+            'company_id'   => auth()->user()?->company_id ?? null,
+            'category'     => $category,
+            'subject'      => "{$label} — {$this->title}",
+            'description'  => "User rated their experience with '{$this->title}' wizard as {$sentiment}.",
+            'is_anonymous' => false,
+            'status'       => 'new',
+        ]);
+
+        $this->feedbackSubmitted = true;
+    }
 
     public function render()
     {

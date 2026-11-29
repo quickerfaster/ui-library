@@ -12,6 +12,29 @@
                     @include('qf::components.layouts.partials.company-title-suffix', ['asBadge' => true])
                     <p class="text-muted fs-5">{{ $completion['message'] ?? '' }}</p>
 
+                    {{-- Micro-Feedback (Tier 2) — shown when wizard config has show_feedback: true --}}
+                    @if (($completion['show_feedback'] ?? false) && !$feedbackSubmitted)
+                        <div class="my-4 py-3 border-top border-bottom">
+                            <p class="text-muted mb-2 fw-semibold">How was this experience?</p>
+                            <button type="button" wire:click="submitFeedback('positive')"
+                                class="btn btn-outline-success btn-lg px-4 me-2">
+                                👍
+                            </button>
+                            <button type="button" wire:click="submitFeedback('negative')"
+                                class="btn btn-outline-danger btn-lg px-4">
+                                👎
+                            </button>
+                        </div>
+                    @endif
+
+                    @if ($feedbackSubmitted)
+                        <div class="my-4 py-3">
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-heart text-danger me-1"></i> Thanks for your feedback!
+                            </p>
+                        </div>
+                    @endif
+
                     <div class="mt-4">
                         @foreach ($completion['actions'] ?? [] as $action)
                             @if (isset($action['event']))
