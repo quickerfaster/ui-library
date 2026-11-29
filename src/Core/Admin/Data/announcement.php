@@ -63,18 +63,18 @@ return [
         'target_roles' => [
             'display' => 'inline',
             'fillable' => true,
-            'field_type' => 'select',
+            'field_type' => 'string',
             'label' => 'Target Roles',
             'validation' => 'nullable',
-            'help_text' => 'Leave empty for all roles',
+            'help_text' => 'JSON array of role names, e.g. ["employee","manager"]. Leave empty for all.',
         ],
         'target_companies' => [
             'display' => 'inline',
             'fillable' => true,
-            'field_type' => 'select',
+            'field_type' => 'string',
             'label' => 'Target Companies',
             'validation' => 'nullable',
-            'help_text' => 'Leave empty for all companies',
+            'help_text' => 'JSON array of company IDs, e.g. [1,2]. Leave empty for all.',
         ],
         'created_at' => [
             'display' => 'inline',
