@@ -52,4 +52,9 @@ class UserFeedback extends Model
     {
         return $this->belongsTo(config('ui-library.user.model', \App\Models\User::class), 'user_id');
     }
+
+    public function resolver(): BelongsTo
+    {
+        return $this->belongsTo(config('ui-library.user.model', \App\Models\User::class), 'resolved_by');
+    }
 }

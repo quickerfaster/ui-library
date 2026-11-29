@@ -66,6 +66,13 @@ return [
             'filterable' => true,
             'searchable' => true,
             'help_text' => 'Null for anonymous submissions',
+            'relationship' => [
+                'model' => config('ui-library.user.model', 'App\\Models\\User'),
+                'type' => 'belongsTo',
+                'display_field' => 'name',
+                'dynamic_property' => 'user',
+                'foreign_key' => 'user_id',
+            ],
         ],
         'company_id' => [
             'display' => 'inline',
@@ -108,6 +115,27 @@ return [
             'field_type' => 'textarea',
             'label' => 'Admin Notes',
             'validation' => 'nullable|string|max:2000',
+        ],
+        'resolved_by' => [
+            'display' => 'inline',
+            'fillable' => false,
+            'field_type' => 'string',
+            'label' => 'Resolved By',
+            'help_text' => 'Admin who resolved this feedback',
+            'relationship' => [
+                'model' => config('ui-library.user.model', 'App\\Models\\User'),
+                'type' => 'belongsTo',
+                'display_field' => 'name',
+                'dynamic_property' => 'resolver',
+                'foreign_key' => 'resolved_by',
+            ],
+        ],
+        'resolved_at' => [
+            'display' => 'inline',
+            'fillable' => false,
+            'field_type' => 'datetimepicker',
+            'label' => 'Resolved At',
+            'help_text' => 'When this feedback was resolved',
         ],
         'created_at' => [
             'display' => 'inline',
