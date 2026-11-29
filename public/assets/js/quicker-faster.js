@@ -673,12 +673,12 @@
                     mutation.addedNodes.forEach(function (node) {
                         if (node.nodeType === 1) {
                             // Check the added node itself
-                            if (node.matches && node.matches('[data-datepicker]')) {
+                            if (node.matches && (node.matches('[data-datepicker]') || node.matches('[data-datetimepicker]'))) {
                                 initFlatpickrOnElement(node);
                             }
                             // Check descendants
                             if (node.querySelectorAll) {
-                                node.querySelectorAll('[data-datepicker]').forEach(initFlatpickrOnElement);
+                                node.querySelectorAll('[data-datepicker], [data-datetimepicker]').forEach(initFlatpickrOnElement);
                             }
                         }
                     });
