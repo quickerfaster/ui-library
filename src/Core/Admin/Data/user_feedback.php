@@ -249,4 +249,56 @@ return [
             ],
         ],
     ],
+    'switchViews' => [
+        'default' => 'table',
+        'list' => [
+            'enabled' => true,
+            'titleFields' => [
+                '0' => 'subject',
+            ],
+            'subtitleFields' => [
+                '0' => 'category',
+            ],
+            'contentFields' => [
+                '0' => 'status',
+                '1' => 'is_anonymous',
+                '2' => 'created_at',
+            ],
+            'badgeField' => 'status',
+            'badgeColors' => [
+                'new'         => 'danger',
+                'reviewed'    => 'warning',
+                'in_progress' => 'info',
+                'resolved'    => 'success',
+                'closed'      => 'secondary',
+            ],
+        ],
+        'card' => [
+            'enabled' => true,
+            'titleFields' => [
+                '0' => 'subject',
+            ],
+            'subtitleFields' => [
+                '0' => 'category',
+            ],
+            'contentFields' => [
+                '0' => 'description',
+            ],
+            'metaFields' => [
+                '0' => 'status',
+                '1' => 'created_at',
+            ],
+            'badgeField' => 'status',
+            'badgeColors' => [
+                'new'         => 'danger',
+                'reviewed'    => 'warning',
+                'in_progress' => 'info',
+                'resolved'    => 'success',
+                'closed'      => 'secondary',
+            ],
+        ],
+        'table' => [
+            'enabled' => true,
+        ],
+    ],
 ];
