@@ -109,6 +109,19 @@ Route::group(['middleware' => 'web'], function () {
             return view('qf::my-account');
         })->name('my-account');
 
+        Route::post('/announcements/{announcement}/dismiss', function ($announcementId) {
+            if (!auth()->check()) return response()->json(['error' => 'Unauthorized'], 401);
+
+            \QuickerFaster\UILibrary\Models\AnnouncementDismissal::firstOrCreate([
+                'announcement_id' => $announcementId,
+                'user_id' => auth()->id(),
+            ], [
+                'dismissed_at' => now(),
+            ]);
+
+            return response()->json(['ok' => true]);
+        })->name('announcements.dismiss');
+
         Route::get('/notifications', function () {
             return view('qf::notifications');
         })->name('notifications.index');

@@ -36,6 +36,18 @@
         wire:key="top-nav-{{ $moduleName }}"
     />
 
+    {{-- Announcement Banner --}}
+    @include('qf::components.announcement-banner')
+
+    {{-- Desktop context area --}}
+        :items="$contextGroups"
+        :activeContext="$activeContext"
+        :moduleName="$moduleName"
+        :leftShared="$sharedTopLeft"
+        :rightShared="$sharedTopRight"
+        wire:key="top-nav-{{ $moduleName }}"
+    />
+
     {{-- Desktop context area – Alpine toggles layout structure --}}
 {{-- Desktop context area – Alpine toggles between two Livewire components --}}
 {{-- Desktop context area --}}

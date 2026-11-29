@@ -1,0 +1,70 @@
+@php
+use QuickerFaster\UILibrary\Models\Announcement;
+use Illuminate\Support\Facades\Auth;
+
+$userId = Auth::id();
+if (!$userId) { return; }
+
+$announcements = Announcement::active()->get()->filter(function ($a) use ($userId) {
+    // Check if dismissed
+    if ($a->isDismissedBy($userId)) return false;
+
+    // Check role targeting
+    $roles = $a->target_roles;
+    if (!empty($roles)) {
+        $user = Auth::user();
+        if ($user && !$user->hasAnyRole($roles)) return false;
+    }
+
+    // Check company targeting
+    $companies = $a->target_companies;
+    if (!empty($companies)) {
+        $userCompanyId = Auth::user()->company_id ?? null;
+        if (!in_array($userCompanyId, $companies)) return false;
+    }
+
+    return true;
+});
+@endphp
+
+@foreach ($announcements as $announcement)
+    @php
+        $severity = Announcement::SEVERITIES[$announcement->severity] ?? Announcement::SEVERITIES['info'];
+    @endphp
+    <div class="announcement-banner alert alert-{{ $severity['color'] }} rounded-0 mb-0 py-2 px-3 d-flex align-items-center justify-content-between border-0"
+         style="border-bottom: 1px solid rgba(0,0,0,0.05);"
+         data-announcement-id="{{ $announcement->id }}">
+        <div class="d-flex align-items-center">
+            <i class="{{ $severity['icon'] }} me-2 opacity-75"></i>
+            <span>
+                <strong>{{ $announcement->title }}:</strong>
+                {{ $announcement->content }}
+            </span>
+        </div>
+        <button type="button" class="btn btn-sm btn-link text-dark opacity-50 p-0 ms-2"
+                onclick="dismissAnnouncement({{ $announcement->id }}, this.closest('.announcement-banner'))"
+                title="Dismiss">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+@endforeach
+
+@if ($announcements->isNotEmpty())
+<script>
+function dismissAnnouncement(id, el) {
+    el.style.transition = 'opacity 0.2s, max-height 0.3s';
+    el.style.opacity = '0';
+    el.style.maxHeight = '0';
+    el.style.overflow = 'hidden';
+    setTimeout(() => el.remove(), 300);
+
+    fetch('{{ url("/announcements") }}/' + id + '/dismiss', {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'Content-Type': 'application/json',
+        }
+    });
+}
+</script>
+@endif
