@@ -19,7 +19,6 @@ class Announcement extends Model
         'starts_at' => 'datetime',
         'ends_at' => 'datetime',
         'target_roles' => 'array',
-        'target_companies' => 'array',
         'created_by' => 'integer',
     ];
 

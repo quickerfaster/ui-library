@@ -16,11 +16,11 @@ $announcements = Announcement::active()->get()->filter(function ($a) use ($userI
         if ($user && !$user->hasAnyRole($roles)) return false;
     }
 
-    // Check company targeting (stored as JSON array)
-    $companyIds = $a->target_companies;
-    if (!empty($companyIds)) {
+    // Check company targeting (single company ID or null for all)
+    $targetCompanyId = $a->target_companies;
+    if (!empty($targetCompanyId)) {
         $userCompanyId = Auth::user()->company_id ?? null;
-        if (!in_array($userCompanyId, $companyIds)) return false;
+        if ((int) $userCompanyId !== (int) $targetCompanyId) return false;
     }
 
     return true;

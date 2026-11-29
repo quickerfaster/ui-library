@@ -86,11 +86,10 @@ return [
         'target_companies' => [
             'display' => 'inline',
             'fillable' => true,
-            'field_type' => 'livewire-searchable-select',
-            'multiSelect' => true,
-            'label' => 'Target Companies',
-            'validation' => 'nullable|array',
-            'help_text' => 'Select specific companies, or leave empty for all companies',
+            'field_type' => 'select',
+            'label' => 'Target Company',
+            'validation' => 'nullable|integer|exists:companies,id',
+            'help_text' => 'Select a specific company, or leave empty for all companies',
             'options' => [
                 'model' => 'QuickerFaster\\UILibrary\\Core\\Organization\\Models\\Company',
                 'column' => 'name',
