@@ -5,9 +5,62 @@ namespace QuickerFaster\UILibrary\Observers;
 use QuickerFaster\UILibrary\Models\UserFeedback;
 use QuickerFaster\UILibrary\Models\Notification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 
 class UserFeedbackObserver
 {
+    /**
+     * Notify developer of new app issues and suggestions via email and Slack.
+     */
+    public function created(UserFeedback $feedback): void
+    {
+        // Only notify for app-related categories
+        if (!in_array($feedback->category, ['issue', 'suggestion'])) {
+            return;
+        }
+
+        $emoji = $feedback->category === 'issue' ? '🐛' : '💡';
+        $label = $feedback->category === 'issue' ? 'New Issue' : 'New Suggestion';
+        $adminUrl = url('/admin/user-feedback');
+
+        // 1. Email notification
+        $devEmail = config('ui-library.developer_email');
+        if ($devEmail) {
+            try {
+                Mail::raw(
+                    "{$emoji} {$label}: \"{$feedback->subject}\"\n\n" .
+                    "Description: {$feedback->description}\n\n" .
+                    "View in admin: {$adminUrl}",
+                    function ($message) use ($devEmail, $label, $feedback) {
+                        $message->to($devEmail)
+                            ->subject("{$label}: {$feedback->subject}");
+                    }
+                );
+            } catch (\Exception $e) {
+                \Log::warning('UserFeedbackObserver: failed to send email', [
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        }
+
+        // 2. Slack webhook notification
+        $slackWebhook = config('ui-library.slack_feedback_webhook');
+        if ($slackWebhook) {
+            try {
+                Http::post($slackWebhook, [
+                    'text' => "{$emoji} *{$label}*: \"{$feedback->subject}\"\n" .
+                              ">{$feedback->description}\n" .
+                              "<{$adminUrl}|View in Admin>",
+                ]);
+            } catch (\Exception $e) {
+                \Log::warning('UserFeedbackObserver: failed to send Slack notification', [
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        }
+    }
+
     /**
      * Auto-set resolved_by and resolved_at when status changes to resolved.
      */

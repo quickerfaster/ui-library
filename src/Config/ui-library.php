@@ -875,6 +875,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Developer Notifications
+    |--------------------------------------------------------------------------
+    |
+    | When users submit feedback with category 'issue' or 'suggestion',
+    | the UserFeedbackObserver can notify the developer via email and/or
+    | Slack webhook. Set these values in your .env file.
+    |
+    |   DEVELOPER_EMAIL=dev@example.com
+    |   SLACK_FEEDBACK_WEBHOOK=https://hooks.slack.com/services/...
+    |
+    */
+    'developer_email' => env('DEVELOPER_EMAIL', null),
+    'slack_feedback_webhook' => env('SLACK_FEEDBACK_WEBHOOK', null),
+
+    /*
+    |--------------------------------------------------------------------------
     | User Configuration
     |--------------------------------------------------------------------------
     | Controls which User model the library resolves, and which traits the
