@@ -31,6 +31,8 @@ class Wizard extends Component
     public array $presetData = [];
 
     public bool $feedbackSubmitted = false;
+    public bool $showFeedbackDetail = false;
+    public string $feedbackDetail = '';
 
     protected $listeners = [
         'stepFormSaved' => 'handleStepFormSaved',
@@ -423,15 +425,26 @@ class Wizard extends Component
             return;
         }
 
+        // If negative and no detail yet, show the textarea first
+        if ($sentiment === 'negative' && !$this->showFeedbackDetail) {
+            $this->showFeedbackDetail = true;
+            return;
+        }
+
         $category = $sentiment === 'positive' ? 'suggestion' : 'issue';
         $label = $sentiment === 'positive' ? '👍 Positive' : '👎 Negative';
+        $description = "User rated their experience with '{$this->title}' wizard as {$sentiment}.";
+
+        if (!empty($this->feedbackDetail)) {
+            $description .= "\n\nAdditional details: {$this->feedbackDetail}";
+        }
 
         \QuickerFaster\UILibrary\Models\UserFeedback::create([
             'user_id'      => auth()->id(),
             'company_id'   => auth()->user()?->company_id ?? null,
             'category'     => $category,
             'subject'      => "{$label} — {$this->title}",
-            'description'  => "User rated their experience with '{$this->title}' wizard as {$sentiment}.",
+            'description'  => $description,
             'is_anonymous' => false,
             'status'       => 'new',
         ]);
