@@ -88,7 +88,7 @@ return [
             'fillable' => true,
             'field_type' => 'select',
             'label' => 'Target Company',
-            'validation' => 'nullable|integer|exists:companies,id',
+            'validation' => 'nullable|exists:companies,id',
             'hint' => 'Leave empty to show this announcement to all companies',
             'options' => [
                 'model' => 'QuickerFaster\\UILibrary\\Core\\Organization\\Models\\Company',
