@@ -37,6 +37,13 @@ return [
             'route' => NULL,
             'url' => 'admin/dashboard-security-overview',
         ],
+        'Feedback' => [
+            'label' => 'Feedback',
+            'icon' => 'fas fa-comment-dots',
+            'order' => 7,
+            'route' => NULL,
+            'url' => 'admin/user-feedback',
+        ],
         'audit' => [
             'label' => 'Audit',
             'icon' => 'fas fa-history',
@@ -195,6 +202,17 @@ return [
                 'route' => '/admin/access-control-management',
                 'permission' => 'view_permission',
                 'order' => 3,
+                'page_title' => NULL,
+            ],
+        ],
+        'Feedback' => [
+            [
+                'key' => 'user_feedback',
+                'label' => 'All Feedback',
+                'icon' => 'fas fa-comment-dots',
+                'route' => '/admin/user-feedback',
+                'permission' => 'view_user_feedback',
+                'order' => 1,
                 'page_title' => NULL,
             ],
         ],

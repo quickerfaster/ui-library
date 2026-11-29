@@ -25,6 +25,10 @@ Route::middleware(['web', 'auth'])->group(function () {
         return view('qf-core::admin.users');
     })->name('admin.users');
 
+    Route::get('/admin/user-feedback', function () {
+        return view('qf-core::admin.user-feedback');
+    })->name('admin.user-feedback');
+
     Route::get('/admin/roles', function () {
         return view('qf-core::admin.roles');
     })->name('admin.roles');
