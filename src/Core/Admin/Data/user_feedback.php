@@ -61,7 +61,7 @@ return [
         'user_id' => [
             'display' => 'inline',
             'fillable' => false,
-            'field_type' => 'string',
+            'field_type' => 'select',
             'label' => 'Submitted By',
             'filterable' => true,
             'searchable' => true,
@@ -119,7 +119,7 @@ return [
         'resolved_by' => [
             'display' => 'inline',
             'fillable' => false,
-            'field_type' => 'string',
+            'field_type' => 'select',
             'label' => 'Resolved By',
             'help_text' => 'Admin who resolved this feedback',
             'relationship' => [
