@@ -164,6 +164,9 @@ class UILibraryServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Register model observers
+        \QuickerFaster\UILibrary\Models\UserFeedback::observe(\QuickerFaster\UILibrary\Observers\UserFeedbackObserver::class);
+
         // Set Core module path in config
         config()->set('ui-library.module_paths.core', __DIR__ . '/../Core');
 
