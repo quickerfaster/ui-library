@@ -19,8 +19,37 @@ class Announcement extends Model
         'starts_at' => 'datetime',
         'ends_at' => 'datetime',
         'target_roles' => 'array',
+        'target_companies' => 'array',
         'created_by' => 'integer',
     ];
+
+    /**
+     * Normalize target_roles from comma-separated string to array.
+     */
+    public function getTargetRolesAttribute($value): array
+    {
+        if (is_string($value) && !str_starts_with($value, '[')) {
+            return array_filter(explode(',', $value));
+        }
+        if (is_string($value)) {
+            return json_decode($value, true) ?? [];
+        }
+        return (array) $value;
+    }
+
+    /**
+     * Normalize target_companies from various formats to array.
+     */
+    public function getTargetCompaniesAttribute($value): array
+    {
+        if (is_string($value) && !str_starts_with($value, '[')) {
+            return array_filter(array_map('intval', explode(',', $value)));
+        }
+        if (is_string($value)) {
+            return json_decode($value, true) ?? [];
+        }
+        return (array) $value;
+    }
 
     public const SEVERITIES = [
         'info'     => ['label' => 'Information', 'color' => 'primary',   'icon' => 'fas fa-info-circle'],
