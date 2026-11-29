@@ -699,8 +699,8 @@ protected function isAllCompaniesMode(): bool
 
                 $value = $record->$field;
                 // ✅ Convert date fields to string in Y-m-d format
-                if (isset($definition['field_type']) && in_array($definition['field_type'], ['date', 'datepicker'])) {
-                    $this->fields[$field] = $value instanceof \Carbon\Carbon ? $value->format('Y-m-d') : $value;
+                if (isset($definition['field_type']) && in_array($definition['field_type'], ['date', 'datepicker', 'datetimepicker'])) {
+                    $this->fields[$field] = $value instanceof \Carbon\Carbon ? $value->format('Y-m-d\TH:i') : $value;
                 } else {
                     if ($definition['field_type'] != 'password')
                         $this->fields[$field] = $value;
