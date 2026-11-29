@@ -16,10 +16,9 @@ $announcements = Announcement::active()->get()->filter(function ($a) use ($userI
         if ($user && !$user->hasAnyRole($roles)) return false;
     }
 
-    // Check company targeting (stored as comma-separated IDs)
-    $companies = $a->getRawOriginal('target_companies');
-    if (!empty($companies)) {
-        $companyIds = is_string($companies) ? array_map('intval', explode(',', $companies)) : (array) $companies;
+    // Check company targeting (stored as JSON array)
+    $companyIds = $a->target_companies;
+    if (!empty($companyIds)) {
         $userCompanyId = Auth::user()->company_id ?? null;
         if (!in_array($userCompanyId, $companyIds)) return false;
     }

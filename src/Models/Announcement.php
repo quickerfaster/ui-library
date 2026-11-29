@@ -30,33 +30,6 @@ class Announcement extends Model
         'success'  => ['label' => 'Success',     'color' => 'success',   'icon' => 'fas fa-check-circle'],
     ];
 
-    /**
-     * Mutator: convert comma-separated string to array for storage.
-     */
-    public function setTargetCompaniesAttribute($value): void
-    {
-        if (is_string($value) && str_contains($value, ',')) {
-            $value = array_map('intval', explode(',', $value));
-        } elseif (is_string($value) && is_numeric($value)) {
-            $value = [(int) $value];
-        }
-        $this->attributes['target_companies'] = is_array($value) ? json_encode($value) : $value;
-    }
-
-    /**
-     * Accessor: convert stored JSON array to comma-separated string for display.
-     */
-    public function getTargetCompaniesAttribute($value): string
-    {
-        if (is_string($value)) {
-            $decoded = json_decode($value, true);
-            if (is_array($decoded)) {
-                return implode(',', $decoded);
-            }
-        }
-        return (string) $value;
-    }
-
     public function dismissals()
     {
         return $this->hasMany(AnnouncementDismissal::class);
