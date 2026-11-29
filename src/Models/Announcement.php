@@ -46,7 +46,9 @@ class Announcement extends Model
                 $q->whereNull('starts_at')->orWhere('starts_at', '<=', now());
             })
             ->where(function ($q) {
-                $q->whereNull('ends_at')->orWhere('ends_at', '>=', now());
+                // Use startOfMinute() so the announcement remains visible
+                // for the full minute of its end time (not cut off by seconds).
+                $q->whereNull('ends_at')->orWhere('ends_at', '>=', now()->startOfMinute());
             });
     }
 }
