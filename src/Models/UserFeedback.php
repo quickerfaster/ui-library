@@ -3,6 +3,8 @@
 namespace QuickerFaster\UILibrary\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use QuickerFaster\UILibrary\Core\Organization\Models\Company;
 
 class UserFeedback extends Model
 {
@@ -40,4 +42,14 @@ class UserFeedback extends Model
         'resolved'   => 'Resolved',
         'closed'     => 'Closed',
     ];
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class, 'company_id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(config('ui-library.user.model', \App\Models\User::class), 'user_id');
+    }
 }
