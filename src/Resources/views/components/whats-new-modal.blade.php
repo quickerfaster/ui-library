@@ -18,8 +18,17 @@ $hasSeen = DB::table('whats_new_user_seen')
 
 if ($hasSeen) { return; }
 
-// Fetch active items for the current version
-$items = WhatsNewItem::active()->forVersion($currentVersion)->ordered()->get();
+// Fetch active items for the current version, scoped to current company
+$currentCompanyId = session('current_company_id') ?? Auth::user()->company_id ?? null;
+$items = WhatsNewItem::active()->forVersion($currentVersion)->ordered()
+    ->where(function ($q) use ($currentCompanyId) {
+        // Show items with no company (all companies) OR matching the current company
+        $q->whereNull('company_id');
+        if ($currentCompanyId) {
+            $q->orWhere('company_id', $currentCompanyId);
+        }
+    })
+    ->get();
 
 if ($items->isEmpty()) { return; }
 @endphp

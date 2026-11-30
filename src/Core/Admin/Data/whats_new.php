@@ -17,6 +17,18 @@ return [
             'filterable' => true,
             'searchable' => true,
         ],
+        'company_id' => [
+            'display' => 'inline',
+            'fillable' => true,
+            'field_type' => 'select',
+            'label' => 'Target Company',
+            'validation' => 'nullable|exists:companies,id',
+            'hint' => 'Leave empty to show to all companies',
+            'options' => [
+                'model' => 'QuickerFaster\\UILibrary\\Core\\Organization\\Models\\Company',
+                'column' => 'name',
+            ],
+        ],
         'title' => [
             'display' => 'inline',
             'fillable' => true,
@@ -78,7 +90,8 @@ return [
         'onTable' => [
             '0' => 'description',
             '1' => 'link_url',
-            '2' => 'updated_at',
+            '2' => 'company_id',
+            '3' => 'updated_at',
         ],
         'onNewForm' => [
             '0' => 'created_at',
@@ -133,7 +146,7 @@ return [
             'title' => 'What\'s New Item',
             'groupType' => 'admin',
             'icon' => 'fas fa-gift',
-            'fields' => ['version', 'title', 'description', 'link_url', 'icon', 'order', 'is_active'],
+            'fields' => ['version', 'company_id', 'title', 'description', 'link_url', 'icon', 'order', 'is_active'],
         ],
     ],
     'switchViews' => [

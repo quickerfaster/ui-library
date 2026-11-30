@@ -9,7 +9,7 @@ class WhatsNewItem extends Model
     protected $table = 'whats_new_items';
 
     protected $fillable = [
-        'version', 'title', 'description', 'link_url', 'icon', 'order', 'is_active',
+        'version', 'company_id', 'title', 'description', 'link_url', 'icon', 'order', 'is_active',
     ];
 
     protected $casts = [
