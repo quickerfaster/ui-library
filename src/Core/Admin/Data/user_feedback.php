@@ -250,7 +250,7 @@ return [
         ],
     ],
     'switchViews' => [
-        'default' => 'table',
+        'default' => 'list',
         'list' => [
             'enabled' => true,
             'titleFields' => [

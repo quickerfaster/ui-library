@@ -224,6 +224,15 @@ return [
                 'order' => 2,
                 'page_title' => NULL,
             ],
+            [
+                'key' => 'whats_new',
+                'label' => 'What\'s New',
+                'icon' => 'fas fa-gift',
+                'route' => '/admin/whats-new',
+                'permission' => 'view_whats_new',
+                'order' => 3,
+                'page_title' => NULL,
+            ],
         ],
         'Workflows' => [
             [

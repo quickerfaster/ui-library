@@ -159,6 +159,8 @@
             <livewire:qf.workspace-tabs />
         @endif
 
+
+
         {{-- Desktop context area --}}
         <div class="mt-5">
             @php
@@ -183,6 +185,12 @@
                         wire:key="horizontal-menu-{{ $moduleName }}-{{ $activeContext }}" />
                 @endif
 
+
+                   {{-- Announcement Banner --}}
+    @include('qf::components.announcement-banner')
+
+
+
                 <main class="px-4" style="min-width: 0;">
                     {{-- ========== HEADER SECTION ========== --}}
                     @include('qf::components.layouts.partials.page-header')
@@ -194,6 +202,7 @@
                     $showSidebar = $layoutConfig['sidebar']['enabled'] ?? true;
                 @endphp
                 <div class="d-flex align-items-start main-content-wrapper">
+
 
                     @if ($showContextMenu && $showSidebar)
                         @php
@@ -210,6 +219,14 @@
                     @endif
 
                     <main class="flex-grow-1 px-4 pb-md-3" style="min-width: 0; padding-bottom: 8rem;">
+
+                       {{-- Announcement Banner --}}
+    @include('qf::components.announcement-banner')
+
+
+
+
+
                         {{-- ========== HEADER SECTION ========== --}}
                         @include('qf::components.layouts.partials.page-header')
                         {{ $slot }}
@@ -259,6 +276,10 @@
 
         <livewire:qf.document-preview-modal />
         <livewire:qf.crop-image-modal />
+
+    {{-- What's New Modal --}}
+    @include('qf::components.whats-new-modal')
+
 
         {{-- <livewire:qf:drawer :configKey="$configKey" /> --}}
         <livewire:qf.drawer />

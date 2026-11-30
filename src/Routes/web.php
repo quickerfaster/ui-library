@@ -122,6 +122,21 @@ Route::group(['middleware' => 'web'], function () {
             return response()->json(['ok' => true]);
         })->name('announcements.dismiss');
 
+        Route::post('/whats-new/dismiss', function (\Illuminate\Http\Request $request) {
+            if (!auth()->check()) return response()->json(['error' => 'Unauthorized'], 401);
+
+            $version = $request->input('version');
+            if (!$version) return response()->json(['error' => 'Version required'], 400);
+
+            \Illuminate\Support\Facades\DB::table('whats_new_user_seen')->insertOrIgnore([
+                'user_id' => auth()->id(),
+                'version' => $version,
+                'seen_at' => now(),
+            ]);
+
+            return response()->json(['ok' => true]);
+        })->name('whats-new.dismiss');
+
         Route::get('/notifications', function () {
             return view('qf::notifications');
         })->name('notifications.index');

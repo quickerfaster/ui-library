@@ -1,8 +1,35 @@
 # QuickerFaster UI Library — Changelog
 
 > **Package**: `quicker-faster/ui-library`
-> **Date**: 2026-11-22
-> **Status**: Current — Analytics Infrastructure + PostHog Integration
+> **Date**: 2026-11-30
+> **Status**: Current — Announcement System Tiers 1–3 + What's New Modal
+
+---
+
+## 2026-11-30 — Announcement System (Tiers 1–3)
+
+### Tier 1 — Global Announcement Banner (2026-11-29)
+- **`announcements` + `announcement_dismissals` tables** — [`Database/Migrations/2026_11_29_000002_create_announcements_table.php`](Database/Migrations/2026_11_29_000002_create_announcements_table.php)
+- **`Announcement` model** — [`src/Models/Announcement.php`](src/Models/Announcement.php) — Severity (info/warning/critical/success), role targeting (comma-separated), company targeting, UTC scheduling with app-timezone mutators, `scopeActive()`, `isDismissedBy()`.
+- **`AnnouncementDismissal` model** — [`src/Models/AnnouncementDismissal.php`](src/Models/AnnouncementDismissal.php) — Per-user dismissal tracking.
+- **Banner Blade component** — [`src/Resources/views/components/announcement-banner.blade.php`](src/Resources/views/components/announcement-banner.blade.php) — Fade-out dismiss, role/company filtering using `session('current_company_id')`.
+- **`POST /announcements/{id}/dismiss` route** — [`src/Routes/web.php`](src/Routes/web.php:113).
+- **Admin CRUD** — [`src/Core/Admin/Data/announcement.php`](src/Core/Admin/Data/announcement.php), [`src/Core/Admin/Resources/views/admin/announcements.blade.php`](src/Core/Admin/Resources/views/admin/announcements.blade.php), `/admin/announcements` route, Feedback → Announcements nav entry.
+- **Timezone-aware Datetimepicker** — Manual UTC conversion in flatpickr `onChange` ([`quicker-faster.js`](public/assets/js/quicker-faster.js)), MutationObserver for `[data-datetimepicker]`.
+
+### Tier 2 — Dashboard Announcement Widget (2026-11-30)
+- **`AnnouncementsWidgetProcessor`** — [`src/Widgets/AnnouncementsWidgetProcessor.php`](src/Widgets/AnnouncementsWidgetProcessor.php) — Queries active announcements, filters by company/role/dismissal, returns processed data.
+- **`announcements.blade.php` widget view** — [`src/Resources/views/widgets/announcements.blade.php`](src/Resources/views/widgets/announcements.blade.php) — Scrollable list with severity badges (🔴🟡🔵🟢), per-item dismiss with fade-out animation.
+- **Registered in WidgetProcessor** — `'announcements' => AnnouncementsWidgetProcessor::class` in [`src/Services/Widgets/WidgetProcessor.php`](src/Services/Widgets/WidgetProcessor.php:38).
+
+### Tier 3 — "What's New" Modal (2026-11-30)
+- **`whats_new_items` + `whats_new_user_seen` tables** — [`Database/Migrations/2026_11_29_000004_create_whats_new_items_table.php`](Database/Migrations/2026_11_29_000004_create_whats_new_items_table.php) — Versioned feature items with icon/order, per-user seen tracking.
+- **`WhatsNewItem` model** — [`src/Models/WhatsNewItem.php`](src/Models/WhatsNewItem.php) — `scopeActive()`, `scopeForVersion()`, `scopeOrdered()`.
+- **`whats-new-modal.blade.php`** — [`src/Resources/views/components/whats-new-modal.blade.php`](src/Resources/views/components/whats-new-modal.blade.php) — Bootstrap modal auto-shown on page load if user hasn't seen the current version (driven by `config('app.whats_new_version')`). "Got it!" dismiss persists via `POST /whats-new/dismiss`.
+- **Admin CRUD** — [`src/Core/Admin/Data/whats_new.php`](src/Core/Admin/Data/whats_new.php), [`src/Core/Admin/Resources/views/admin/whats-new.blade.php`](src/Core/Admin/Resources/views/admin/whats-new.blade.php), `/admin/whats-new` route, Feedback → What's New nav entry.
+
+### Config
+- Consuming app must set `WHATS_NEW_VERSION` in `.env` (mapped via `config/app.php` → `app.whats_new_version`) to match the version stored in `whats_new_items.version`.
 
 ---
 

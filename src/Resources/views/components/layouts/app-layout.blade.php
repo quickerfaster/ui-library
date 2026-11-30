@@ -101,6 +101,9 @@
     <livewire:qf.import-modal :configKey="$configKey ?? ''" />
     <livewire:qf.export-modal :configKey="$configKey ?? ''" />
 
+    {{-- What's New Modal --}}
+    @include('qf::components.whats-new-modal')
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @livewireScripts
     <script>

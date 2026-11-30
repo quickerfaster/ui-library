@@ -393,6 +393,10 @@ src/
     ├── ActionCardWidgetProcessor.php      # Action card with CTA
     ├── ActivityLogWidgetProcessor.php     # Activity log feed
     ├── ProfileHeaderWidgetProcessor.php   # User/employee profile header
+    ├── QuickActionsWidgetProcessor.php    # Quick actions (Cmd+K)
+    ├── AnalyticsWidgetProcessor.php       # Analytics dashboard widget
+    ├── PulseSurveyWidgetProcessor.php     # Periodic pulse survey
+    ├── AnnouncementsWidgetProcessor.php   # Company announcements widget
     ├── TurnoverRateWidgetProcessor.php    # HR: turnover rate
     ├── ENPSWidgetProcessor.php            # HR: eNPS score
     ├── AbsenteeismRateWidgetProcessor.php # HR: absenteeism rate

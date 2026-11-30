@@ -2,7 +2,7 @@
 
 > **Package**: `quicker-faster/ui-library`
 > **Namespace**: `QuickerFaster\UILibrary\`
-> **Last Updated**: 2026-09-25
+> **Last Updated**: 2026-11-30
 
 **Related files**: [`00-index.md`](../README.md) · [`05-data-configs.md`](./05-data-configs.md) · [`06-navigation-system.md`](./06-navigation-system.md) · [`08-contracts-and-interfaces.md`](./08-contracts-and-interfaces.md) · [`09-engines-and-services.md`](./09-engines-and-services.md) · [`11-extension-guide.md`](./11-extension-guide.md)
 
@@ -213,6 +213,9 @@ These are registered conditionally in [`UILibraryServiceProvider`](../../src/Pro
 | **NotificationPreference** | [`src/Models/NotificationPreference.php`](../../src/Models/NotificationPreference.php) | **NEW** — Per-user channel preference toggle |
 | **NotificationLog** | [`src/Models/NotificationLog.php`](../../src/Models/NotificationLog.php) | **NEW** — Notification dispatch audit trail |
 | **ReportSchedule** | [`src/Models/ReportSchedule.php`](../../src/Models/ReportSchedule.php) | **NEW** — Report schedule model (frequency, time, timezone, recipients, status, next_run_at) |
+| **Announcement** | [`src/Models/Announcement.php`](../../src/Models/Announcement.php) | **NEW** — Global announcement with severity, role/company targeting, scheduling, and timezone-aware datetimes |
+| **AnnouncementDismissal** | [`src/Models/AnnouncementDismissal.php`](../../src/Models/AnnouncementDismissal.php) | **NEW** — Per-user announcement dismissal tracking |
+| **WhatsNewItem** | [`src/Models/WhatsNewItem.php`](../../src/Models/WhatsNewItem.php) | **NEW** — Versioned "What's New" feature item for post-update modals |
 
 > **Deep-dive note**: Models marked **NEW** (Document, Workflow/WorkflowStep/WorkflowAction, Notification family, ReportSchedule) are cataloged here; their schema details and engine relationships live in [`09-engines-and-services.md`](./09-engines-and-services.md).
 
@@ -282,6 +285,10 @@ protected array $map = [
     'action_card' => ActionCardWidgetProcessor::class,
     'activity_log' => ActivityLogWidgetProcessor::class,
     'profile_header' => ProfileHeaderWidgetProcessor::class,
+    'quick_actions' => QuickActionsWidgetProcessor::class,
+    'analytics'   => AnalyticsWidgetProcessor::class,
+    'pulse_survey' => PulseSurveyWidgetProcessor::class,
+    'announcements' => AnnouncementsWidgetProcessor::class,
     'turnover_rate' => TurnoverRateWidgetProcessor::class,
     'enps'          => ENPSWidgetProcessor::class,
     'absenteeism_rate' => AbsenteeismRateWidgetProcessor::class,

@@ -33,6 +33,10 @@ Route::middleware(['web', 'auth'])->group(function () {
         return view('qf-core::admin.announcements');
     })->name('admin.announcements');
 
+    Route::get('/admin/whats-new', function () {
+        return view('qf-core::admin.whats-new');
+    })->name('admin.whats-new');
+
     Route::get('/admin/roles', function () {
         return view('qf-core::admin.roles');
     })->name('admin.roles');
