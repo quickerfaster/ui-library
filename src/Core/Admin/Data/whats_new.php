@@ -33,6 +33,16 @@ return [
             'label' => 'Description',
             'validation' => 'required|string|max:2000',
         ],
+        'link_url' => [
+            'display' => 'inline',
+            'fillable' => true,
+            'field_type' => 'string',
+            'label' => 'Link URL',
+            'validation' => 'nullable|url|max:2048',
+            'hint' => 'Optional. Users will see a "Try it →" link when set.',
+            'filterable' => false,
+            'searchable' => false,
+        ],
         'icon' => [
             'display' => 'inline',
             'fillable' => true,

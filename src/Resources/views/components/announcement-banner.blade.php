@@ -41,6 +41,9 @@ $announcements = Announcement::active()->get()->filter(function ($a) use ($userI
             <span>
                 <strong>{{ $announcement->title }}:</strong>
                 {{ $announcement->content }}
+                @if($announcement->link_url)
+                    <a href="{{ $announcement->link_url }}" class="ms-1 text-decoration-none fw-bold" target="_blank" rel="noopener noreferrer">→</a>
+                @endif
             </span>
         </div>
         <button type="button" class="btn btn-sm btn-link text-dark opacity-50 p-0 ms-2"

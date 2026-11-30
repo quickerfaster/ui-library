@@ -9,7 +9,7 @@ class Announcement extends Model
     protected $table = 'announcements';
 
     protected $fillable = [
-        'title', 'content', 'severity', 'is_active',
+        'title', 'content', 'link_url', 'severity', 'is_active',
         'starts_at', 'ends_at', 'target_roles',
         'target_companies', 'created_by',
     ];

@@ -24,6 +24,16 @@ return [
             'label' => 'Content',
             'validation' => 'required|string|max:2000',
         ],
+        'link_url' => [
+            'display' => 'inline',
+            'fillable' => true,
+            'field_type' => 'string',
+            'label' => 'Link URL',
+            'validation' => 'nullable|url|max:2048',
+            'hint' => 'Optional. Users will see a clickable link arrow when set.',
+            'filterable' => false,
+            'searchable' => false,
+        ],
         'severity' => [
             'display' => 'inline',
             'fillable' => true,

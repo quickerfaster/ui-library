@@ -57,6 +57,7 @@ class AnnouncementsWidgetProcessor
                 'title'           => $announcement->title,
                 'content'         => $announcement->content,
                 'content_preview' => $contentPreview,
+                'link_url'        => $announcement->link_url,
                 'severity'        => $announcement->severity,
                 'severity_label'  => $severity['label'],
                 'severity_color'  => $severity['color'],

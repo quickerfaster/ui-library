@@ -47,6 +47,9 @@ if ($items->isEmpty()) { return; }
                                 <div>
                                     <h6 class="fw-bolder mb-1">{{ $item->title }}</h6>
                                     <p class="text-sm text-secondary mb-0">{{ $item->description }}</p>
+                                    @if($item->link_url)
+                                        <a href="{{ $item->link_url }}" class="text-xs text-primary text-decoration-none fw-bold mt-1 d-inline-block" target="_blank" rel="noopener noreferrer">Try it →</a>
+                                    @endif
                                 </div>
                             </div>
                         </div>
