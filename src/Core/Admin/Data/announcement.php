@@ -117,9 +117,10 @@ return [
     'hiddenFields' => [
         'onTable' => [
             '0' => 'content',
-            '1' => 'target_roles',
-            '2' => 'target_companies',
-            '3' => 'updated_at',
+            '1' => 'link_url',
+            '2' => 'target_roles',
+            '3' => 'target_companies',
+            '4' => 'updated_at',
         ],
         'onNewForm' => [
             '0' => 'created_at',
@@ -174,7 +175,7 @@ return [
             'title' => 'Announcement',
             'groupType' => 'admin',
             'icon' => 'fas fa-bullhorn',
-            'fields' => ['title', 'content', 'severity', 'is_active'],
+            'fields' => ['title', 'content', 'link_url', 'severity', 'is_active'],
         ],
         'targeting' => [
             'title' => 'Targeting & Schedule',

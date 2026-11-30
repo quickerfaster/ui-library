@@ -77,7 +77,8 @@ return [
     'hiddenFields' => [
         'onTable' => [
             '0' => 'description',
-            '1' => 'updated_at',
+            '1' => 'link_url',
+            '2' => 'updated_at',
         ],
         'onNewForm' => [
             '0' => 'created_at',
@@ -132,7 +133,7 @@ return [
             'title' => 'What\'s New Item',
             'groupType' => 'admin',
             'icon' => 'fas fa-gift',
-            'fields' => ['version', 'title', 'description', 'icon', 'order', 'is_active'],
+            'fields' => ['version', 'title', 'description', 'link_url', 'icon', 'order', 'is_active'],
         ],
     ],
     'switchViews' => [
