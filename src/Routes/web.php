@@ -42,8 +42,20 @@ Route::group(['middleware' => 'web'], function () {
         ->name('socialite.callback')
         ->where('provider', 'google|github');
 
-    // Home / Dashboard — polished welcome page from the library
+    // Home / Dashboard — role-based redirect
     Route::middleware(['auth'])->get('/home', function () {
+        $user = auth()->user();
+
+        // Platform employees (super_admin) → System dashboard
+        if ($user && $user->hasRole('super_admin')) {
+            return redirect('/system/dashboard');
+        }
+
+        // Client company admins → Admin dashboard
+        if ($user && $user->hasAnyRole(['admin', 'company_admin'])) {
+            return redirect('/admin/dashboard');
+        }
+
         return view(config('ui-library.home_view', 'qf::home'));
     })->name('home');
 

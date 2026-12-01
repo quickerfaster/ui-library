@@ -38,18 +38,23 @@
                         <div class="flex-grow-1 min-width-0">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h6 class="mb-0 text-sm fw-bolder text-body text-truncate">
+                                    @if(!empty($item['source']) && $item['source'] === 'platform')
+                                        <span class="badge bg-secondary me-1" style="font-size: 0.6rem;">QuickHR</span>
+                                    @endif
                                     @if(!empty($item['link_url']))
                                         <a href="{{ $item['link_url'] }}" class="text-body text-decoration-none" target="_blank" rel="noopener noreferrer">{{ $item['title'] }} →</a>
                                     @else
                                         {{ $item['title'] }}
                                     @endif
                                 </h6>
+                                @if(empty($item['is_mandatory']))
                                 <button type="button"
                                         class="btn btn-sm btn-link text-secondary p-0 ms-2 flex-shrink-0"
                                         onclick="dismissAnnouncementWidget({{ $item['id'] }}, this.closest('.announcement-widget-item'))"
                                         title="Dismiss">
                                     <i class="fas fa-times fa-xs"></i>
                                 </button>
+                                @endif
                             </div>
                             <p class="text-xs text-secondary mb-0 mt-1">
                                 {{ $item['content_preview'] }}

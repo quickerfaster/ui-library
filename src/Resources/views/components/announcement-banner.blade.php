@@ -39,6 +39,9 @@ $announcements = Announcement::active()->get()->filter(function ($a) use ($userI
         <div class="d-flex align-items-center">
             <i class="{{ $severity['icon'] }} me-2 opacity-75"></i>
             <span>
+                @if(($announcement->source ?? 'local') === 'platform')
+                    <span class="badge bg-secondary me-1" style="font-size: 0.65rem;">From QuickHR</span>
+                @endif
                 <strong>{{ $announcement->title }}:</strong>
                 {{ $announcement->content }}
                 @if($announcement->link_url)
@@ -46,11 +49,13 @@ $announcements = Announcement::active()->get()->filter(function ($a) use ($userI
                 @endif
             </span>
         </div>
+        @unless($announcement->is_mandatory ?? false)
         <button type="button" class="btn btn-sm btn-link text-dark opacity-50 p-0 ms-2"
                 onclick="dismissAnnouncement({{ $announcement->id }}, this.closest('.announcement-banner'))"
                 title="Dismiss">
             <i class="fas fa-times"></i>
         </button>
+        @endunless
     </div>
 @endforeach
 

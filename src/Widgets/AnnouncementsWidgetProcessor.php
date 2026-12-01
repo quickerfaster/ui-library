@@ -58,6 +58,8 @@ class AnnouncementsWidgetProcessor
                 'content'         => $announcement->content,
                 'content_preview' => $contentPreview,
                 'link_url'        => $announcement->link_url,
+                'source'          => $announcement->source ?? 'local',
+                'is_mandatory'    => $announcement->is_mandatory ?? false,
                 'severity'        => $announcement->severity,
                 'severity_label'  => $severity['label'],
                 'severity_color'  => $severity['color'],

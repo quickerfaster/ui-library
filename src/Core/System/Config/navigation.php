@@ -65,6 +65,15 @@ return [
                 'page_title' => NULL,
             ],
             [
+                'key' => 'global_announcement',
+                'label' => 'Announcements',
+                'icon' => 'fas fa-bullhorn',
+                'route' => '/system/announcements',
+                'permission' => 'view_global_announcement',
+                'order' => 5,
+                'page_title' => NULL,
+            ],
+            [
                 'key' => 'platform_health',
                 'label' => 'Platform Health',
                 'icon' => 'fas fa-heartbeat',

@@ -3,10 +3,14 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Gate;
 
-Route::middleware(['web', 'auth'])->group(function () {
+Route::middleware(['web', 'auth', 'role:super_admin'])->group(function () {
     Route::get('/system/dashboard', function () {
         return view('qf-core::system.dashboard');
     })->name('system.dashboard');
+
+    Route::get('/system/announcements', function () {
+        return view('qf-core::system.announcements');
+    })->name('system.announcements');
 
     Route::get('/system/settings', function () {
         return view('qf-core::system.settings');

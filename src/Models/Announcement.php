@@ -10,12 +10,14 @@ class Announcement extends Model
 
     protected $fillable = [
         'title', 'content', 'link_url', 'severity', 'is_active',
+        'is_mandatory', 'source', 'platform_announcement_id',
         'starts_at', 'ends_at', 'target_roles',
         'target_companies', 'created_by',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
+        'is_mandatory' => 'boolean',
         'starts_at' => 'datetime',
         'ends_at' => 'datetime',
         'created_by' => 'integer',
