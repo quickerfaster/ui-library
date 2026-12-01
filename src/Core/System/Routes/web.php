@@ -2,10 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Gate;
+use QuickerFaster\UILibrary\Core\System\Http\Middleware\RequireSuperAdmin;
 
-Route::middleware(['web', 'auth'])->group(function () {
-    // Platform routes: only accessible by super_admin users
-    abort_unless(auth()->user()?->hasRole('super_admin'), 403);
+Route::middleware(['web', 'auth', RequireSuperAdmin::class])->group(function () {
     Route::get('/system/dashboard', function () {
         return view('qf-core::system.dashboard');
     })->name('system.dashboard');
