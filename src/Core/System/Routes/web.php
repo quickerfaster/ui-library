@@ -3,7 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Gate;
 
-Route::middleware(['web', 'auth', 'role:super_admin'])->group(function () {
+Route::middleware(['web', 'auth'])->group(function () {
+    // Platform routes: only accessible by super_admin users
+    abort_unless(auth()->user()?->hasRole('super_admin'), 403);
     Route::get('/system/dashboard', function () {
         return view('qf-core::system.dashboard');
     })->name('system.dashboard');
