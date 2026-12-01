@@ -1,6 +1,6 @@
 <?php
 
-namespace QuickerFaster\UILibrary\Services\Platform;
+namespace QuickerFaster\UILibrary\Jobs;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
