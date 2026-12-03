@@ -33,17 +33,19 @@ class GlobalAnnouncementObserver
     {
         $targetIds = $announcement->target_client_ids;
 
+        // Phase 1: dispatch synchronously (no queue worker needed).
+        // Phase 2: use dispatch() for async processing with Horizon.
+        $database = config('database.connections.mysql.database');
+
         // If specific clients are targeted, sync only to those
         if (!empty($targetIds) && is_array($targetIds)) {
             // TODO Phase 2: resolve client database names from clients table
-            // For now, sync to default connection
-            SyncGlobalAnnouncement::dispatch($announcement, config('database.connections.mysql.database'));
+            SyncGlobalAnnouncement::dispatchSync($announcement, $database);
             return;
         }
 
         // No specific targets = sync to all clients
         // TODO Phase 2: query clients table for all active client databases
-        // For now, sync to default connection
-        SyncGlobalAnnouncement::dispatch($announcement, config('database.connections.mysql.database'));
+        SyncGlobalAnnouncement::dispatchSync($announcement, $database);
     }
 }
