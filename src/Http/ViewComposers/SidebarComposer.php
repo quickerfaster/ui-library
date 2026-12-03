@@ -67,6 +67,11 @@ class SidebarComposer
             return collect();
         }
 
+        // Platform employees operate above all companies — no company context.
+        if ($user->hasRole('super_admin')) {
+            return collect();
+        }
+
         // Try the CompanyProvider contract first (loose coupling)
         try {
             $companies = $this->companyProvider->getCompanies($user);
