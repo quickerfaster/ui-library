@@ -37,12 +37,12 @@ return [
             'route' => NULL,
             'url' => 'admin/dashboard-security-overview',
         ],
-        'Feedback' => [
-            'label' => 'Feedback',
-            'icon' => 'fas fa-comment-dots',
+        'Communication' => [
+            'label' => 'Communication',
+            'icon' => 'fas fa-bullhorn',
             'order' => 7,
             'route' => NULL,
-            'url' => 'admin/user-feedback',
+            'url' => 'admin/announcements',
         ],
         'audit' => [
             'label' => 'Audit',
@@ -205,7 +205,7 @@ return [
                 'page_title' => NULL,
             ],
         ],
-        'Feedback' => [
+        'Communication' => [
             [
                 'key' => 'user_feedback',
                 'label' => 'All Feedback',
