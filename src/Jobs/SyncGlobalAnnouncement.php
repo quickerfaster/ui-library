@@ -52,7 +52,12 @@ class SyncGlobalAnnouncement implements ShouldQueue
      */
     protected function resolveConnection(): string
     {
-        config(['database.connections.client_sync.database' => $this->clientDatabase]);
+        // Copy the default connection config and override only the database name.
+        // This preserves driver, host, port, username, password, etc.
+        $default = config('database.connections.' . config('database.default'));
+        $default['database'] = $this->clientDatabase;
+        config(['database.connections.client_sync' => $default]);
+
         return 'client_sync';
     }
 }
