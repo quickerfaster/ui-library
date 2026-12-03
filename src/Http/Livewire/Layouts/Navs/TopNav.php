@@ -190,6 +190,14 @@ class TopNav extends Component
 
         // 2. Role check (mirrors company switcher pattern)
         if (auth()->check()) {
+            // Platform employees (super_admin) have no business in client modules.
+            // Their entire workspace is the System module — hide the switcher.
+            if (auth()->user()->hasRole('super_admin')) {
+                $this->moduleSwitcherEnabled = false;
+                $this->crossModuleLinks = [];
+                return;
+            }
+
             $roles = $config['roles'] ?? '*';
             $isWildcard = ($roles === '*' || $roles === ['*']);
 
