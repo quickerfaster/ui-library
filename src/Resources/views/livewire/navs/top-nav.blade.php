@@ -324,7 +324,8 @@
                                 @php
                                     // Hide "My Portal" link when already in the HR module —
                                     // the My Portal tab is already visible in the top nav.
-                                    if (($link['label'] ?? '') === 'My Portal' && $currentModule === 'hr') {
+                                    // Also hide for platform employees (super_admin).
+                                    if (($link['label'] ?? '') === 'My Portal' && ($currentModule === 'hr' || auth()->user()?->hasRole('super_admin'))) {
                                         continue;
                                     }
 
@@ -360,8 +361,10 @@
                             @endforeach
                         @endauth
                     @endif
+                    @unless(auth()->user()?->hasRole('super_admin'))
                     <li class="d-none d-md-block"><a class="dropdown-item border-radius-md mb-1" href="{{ route('tour.restart') }}">
                         <i class="fas fa-play-circle me-2 opacity-6 text-sm text-primary"></i> Take the Tour</a></li>
+                    @endunless
                     <li><hr class="dropdown-divider"></li>
                     <li><button class="dropdown-item text-danger border-radius-md" type="button" wire:click="logout">
                         <i class="fas fa-sign-out-alt me-1 text-sm"></i> Logout</button></li>
