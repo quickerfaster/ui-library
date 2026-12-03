@@ -331,6 +331,13 @@ class TopNav extends Component
 
         // 2. Role check (mirrors background jobs pattern)
         if (auth()->check()) {
+            // Platform employees don't need client-side quick actions
+            // (Request Leave, Clock In/Out, View Payslip, etc.).
+            if (auth()->user()->hasRole('super_admin')) {
+                $this->quickActionsEnabled = false;
+                return;
+            }
+
             $roles = $config['roles'] ?? '*';
             $isWildcard = ($roles === '*' || $roles === ['*']);
 
@@ -754,6 +761,12 @@ class TopNav extends Component
         }
 
         $user = auth()->user();
+
+        // Platform employees operate above all companies — no company context.
+        if ($user->hasRole('super_admin')) {
+            $this->companies = collect();
+            return;
+        }
 
         // Check if company switcher is enabled in config
         if (!config('ui-library.navigation.show_company_switcher', true)) {
