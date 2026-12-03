@@ -255,6 +255,13 @@ class TopNav extends Component
 
         // 2. Role check (mirrors module switcher pattern)
         if (auth()->check()) {
+            // Platform employees don't need client export/import job tracking.
+            // Phase 2: enable when platform sync jobs are visible here.
+            if (auth()->user()->hasRole('super_admin')) {
+                $this->backgroundJobsEnabled = false;
+                return;
+            }
+
             $roles = $config['roles'] ?? '*';
             $isWildcard = ($roles === '*' || $roles === ['*']);
 
@@ -293,6 +300,14 @@ class TopNav extends Component
 
         // 2. Role check (mirrors background jobs pattern)
         if (auth()->check()) {
+            // Platform employees don't need client notifications
+            // (leave approvals, workflow updates, etc.).
+            // Phase 2: enable when platform notifications exist.
+            if (auth()->user()->hasRole('super_admin')) {
+                $this->notificationsEnabled = false;
+                return;
+            }
+
             $roles = $config['roles'] ?? '*';
             $isWildcard = ($roles === '*' || $roles === ['*']);
 
@@ -335,6 +350,7 @@ class TopNav extends Component
             // (Request Leave, Clock In/Out, View Payslip, etc.).
             if (auth()->user()->hasRole('super_admin')) {
                 $this->quickActionsEnabled = false;
+                $this->quickActionsButtonEnabled = false;
                 return;
             }
 
