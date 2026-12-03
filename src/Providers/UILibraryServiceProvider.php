@@ -192,6 +192,13 @@ class UILibraryServiceProvider extends ServiceProvider
             \QuickerFaster\UILibrary\Http\Middleware\TrackPageView::class
         );
 
+        // Redirect super_admin users away from client-side routes.
+        // Platform employees should only access /system/* routes.
+        $this->app['router']->pushMiddlewareToGroup(
+            'web',
+            \QuickerFaster\UILibrary\Core\System\Http\Middleware\RedirectSuperAdminFromClientRoutes::class
+        );
+
         // Load shared library routes (export, import, print, etc.)
         $sharedRoutesPath = __DIR__ . '/../Routes/web.php';
         if (file_exists($sharedRoutesPath)) {
