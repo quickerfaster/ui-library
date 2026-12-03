@@ -21,10 +21,13 @@ class SyncGlobalAnnouncement implements ShouldQueue
 
     public function handle(): void
     {
-        // Switch to the client's database connection
-        config(['database.connections.client_sync.database' => $this->clientDatabase]);
+        // Phase 1: sync to default database (single-database mode).
+        // Phase 2: use $this->clientDatabase to target specific client DBs.
+        $connection = $this->clientDatabase
+            ? $this->resolveConnection()
+            : config('database.default');
 
-        DB::connection('client_sync')->table('announcements')->updateOrInsert(
+        DB::connection($connection)->table('announcements')->updateOrInsert(
             ['platform_announcement_id' => $this->announcement->id],
             [
                 'source'                    => 'platform',
@@ -41,5 +44,15 @@ class SyncGlobalAnnouncement implements ShouldQueue
                 'updated_at'                => now(),
             ]
         );
+    }
+
+    /**
+     * Resolve the client database connection dynamically.
+     * Phase 2: configure a dedicated connection using the client database name.
+     */
+    protected function resolveConnection(): string
+    {
+        config(['database.connections.client_sync.database' => $this->clientDatabase]);
+        return 'client_sync';
     }
 }
