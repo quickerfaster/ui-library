@@ -74,6 +74,15 @@ return [
                 'page_title' => NULL,
             ],
             [
+                'key' => 'kiosk_device',
+                'label' => 'Kiosk Devices',
+                'icon' => 'fas fa-tablet-alt',
+                'route' => '/system/devices',
+                'permission' => 'view_kiosk_device',
+                'order' => 6,
+                'page_title' => NULL,
+            ],
+            [
                 'key' => 'platform_health',
                 'label' => 'Platform Health',
                 'icon' => 'fas fa-heartbeat',

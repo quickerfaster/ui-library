@@ -13,6 +13,10 @@ Route::middleware(['web', 'auth', RequireSuperAdmin::class])->group(function () 
         return view('qf-core::system.announcements');
     })->name('system.announcements');
 
+    Route::get('/system/devices', function () {
+        return view('qf-core::system.devices');
+    })->name('system.devices');
+
     Route::get('/system/settings', function () {
         return view('qf-core::system.settings');
     })->name('system.settings');
