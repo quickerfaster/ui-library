@@ -143,6 +143,9 @@ class DatepickerField implements FieldType
     public function renderTable($value, $record): string
     {
         if ($value instanceof \Carbon\Carbon) {
+            if ($value->timezone->getName() === 'UTC') {
+                $value = $value->copy()->setTimezone(config('app.timezone', 'UTC'));
+            }
             return $value->format('Y-m-d');
         }
         return e($value);
@@ -150,7 +153,13 @@ class DatepickerField implements FieldType
 
     public function renderDetail($value, $record): string
     {
-        return $this->renderTable($value, $record);
+        if ($value instanceof \Carbon\Carbon) {
+            if ($value->timezone->getName() === 'UTC') {
+                $value = $value->copy()->setTimezone(config('app.timezone', 'UTC'));
+            }
+            return $value->format('F j, Y');
+        }
+        return e($value);
     }
 
     public function getValidationRules(): array

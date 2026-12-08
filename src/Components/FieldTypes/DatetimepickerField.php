@@ -51,7 +51,11 @@ class DatetimepickerField implements FieldType
     public function renderTable($value, $record): string
     {
         if ($value instanceof \Carbon\Carbon) {
-            // Using a standard readable format for table views
+            // Only convert if the value is still in UTC (model accessor may have
+            // already converted it to the user's timezone).
+            if ($value->timezone->getName() === 'UTC') {
+                $value = $value->copy()->setTimezone(config('app.timezone', 'UTC'));
+            }
             return $value->format('Y-m-d H:i');
         }
         return e($value);
@@ -59,7 +63,13 @@ class DatetimepickerField implements FieldType
 
     public function renderDetail($value, $record): string
     {
-        return $this->renderTable($value, $record);
+        if ($value instanceof \Carbon\Carbon) {
+            if ($value->timezone->getName() === 'UTC') {
+                $value = $value->copy()->setTimezone(config('app.timezone', 'UTC'));
+            }
+            return $value->format('F j, Y g:i A');
+        }
+        return e($value);
     }
 
     public function getValidationRules(): array
