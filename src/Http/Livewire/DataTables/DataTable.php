@@ -938,9 +938,10 @@ class DataTable extends Component
      */
     protected function applyDefaultSort(): void
     {
-        if (!empty($this->viewConfig['defaultSort'])) {
-            $field = $this->viewConfig['defaultSort']['field'] ?? 'id';
-            $direction = $this->viewConfig['defaultSort']['direction'] ?? 'desc';
+        $config = $this->getConfigResolver()->getConfig();
+        if (!empty($config['defaultSort'])) {
+            $field = $config['defaultSort']['field'] ?? 'id';
+            $direction = $config['defaultSort']['direction'] ?? 'desc';
             $this->sort = ['field' => $field, 'direction' => $direction];
         }
     }
