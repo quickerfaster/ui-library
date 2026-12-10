@@ -161,6 +161,7 @@ class DataTable extends Component
         $this->prefilledData = $prefilledData;
 
         $this->initializeFromConfig();
+        $this->applyDefaultSort();
         $this->initializeComponent();
         $this->loadSortFromSession();
 
@@ -928,6 +929,21 @@ class DataTable extends Component
 
 
 
+
+    /**
+     * Apply the defaultSort from the data config, if defined.
+     *
+     * Config key: 'defaultSort' => ['field' => 'date', 'direction' => 'desc']
+     * Falls back to the hardcoded default (id asc) when not specified.
+     */
+    protected function applyDefaultSort(): void
+    {
+        if (!empty($this->viewConfig['defaultSort'])) {
+            $field = $this->viewConfig['defaultSort']['field'] ?? 'id';
+            $direction = $this->viewConfig['defaultSort']['direction'] ?? 'desc';
+            $this->sort = ['field' => $field, 'direction' => $direction];
+        }
+    }
 
     protected function initializeComponent(): void
     {
