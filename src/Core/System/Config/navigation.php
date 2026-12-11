@@ -186,6 +186,15 @@ return [
                 'page_title' => NULL,
             ],
             [
+                'key' => 'signup_request',
+                'label' => 'Signup Requests',
+                'icon' => 'fas fa-clipboard-list',
+                'route' => '/system/signup-requests',
+                'permission' => 'view_signup_request',
+                'order' => 5,
+                'page_title' => NULL,
+            ],
+            [
                 'key' => 'subscription',
                 'label' => 'Subscriptions',
                 'icon' => 'fas fa-sync-alt',
