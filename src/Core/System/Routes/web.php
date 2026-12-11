@@ -80,8 +80,8 @@ Route::middleware(['web', 'auth', RequireSuperAdmin::class])->group(function () 
 
     Route::post('/system/signup-requests/{id}/approve', function ($id) {
         $req = \App\Models\SignupRequest::findOrFail($id);
-        $req->update(['status' => 'approved']);
-        return redirect()->back()->with('success', "{$req->company_name} approved!");
+        \App\Jobs\ProvisionAccount::dispatch($req->id);
+        return redirect()->back()->with('success', "{$req->company_name} approved! Provisioning started.");
     });
 
     Route::post('/system/signup-requests/{id}/reject', function ($id) {
