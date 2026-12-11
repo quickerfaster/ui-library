@@ -66,6 +66,29 @@ Route::middleware(['web', 'auth', RequireSuperAdmin::class])->group(function () 
     Route::get('/system/tours', function () {
         return view('qf-core::system.tours');
     })->name('system.tours');
+
+    // Signup Requests — review and approve/reject client signups
+    Route::get('/system/signup-requests', function () {
+        $status = request('status', 'pending');
+        $requests = \App\Models\SignupRequest::with('plan')
+            ->where('status', $status)
+            ->latest()
+            ->get();
+        $pendingCount = \App\Models\SignupRequest::where('status', 'pending')->count();
+        return view('admin.signup-requests', compact('requests', 'pendingCount'));
+    })->name('system.signup-requests');
+
+    Route::post('/system/signup-requests/{id}/approve', function ($id) {
+        $req = \App\Models\SignupRequest::findOrFail($id);
+        $req->update(['status' => 'approved']);
+        return redirect()->back()->with('success', "{$req->company_name} approved!");
+    });
+
+    Route::post('/system/signup-requests/{id}/reject', function ($id) {
+        $req = \App\Models\SignupRequest::findOrFail($id);
+        $req->update(['status' => 'rejected']);
+        return redirect()->back()->with('success', "{$req->company_name} rejected.");
+    });
 });
 
 // Catch-all route for business modules (loaded LAST by ModuleServiceProvider)
