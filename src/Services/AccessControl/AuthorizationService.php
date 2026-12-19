@@ -39,7 +39,7 @@ class AuthorizationService
      * Usage in Blade:
      *   @hasanyrole(\QuickerFaster\UILibrary\Services\AccessControl\AuthorizationService::ADMIN_ROLES)
      */
-    const ADMIN_ROLES = 'super_admin|admin|company_admin';
+    const ADMIN_ROLES = 'super_admin|company_admin';
 
     /**
      * Array of admin role names for use with hasAnyRole() checks.
@@ -47,7 +47,7 @@ class AuthorizationService
      * Usage in PHP:
      *   auth()->user()->hasAnyRole(AuthorizationService::ADMIN_ROLES_ARRAY)
      */
-    const ADMIN_ROLES_ARRAY = ['super_admin', 'admin', 'company_admin'];
+    const ADMIN_ROLES_ARRAY = ['super_admin', 'company_admin'];
 
     /**
      * Array of company-level admin roles (super_admin + company_admin).
@@ -69,8 +69,15 @@ class AuthorizationService
             return false;
         }
 
-        // Primary check: Spatie role-based bypass (super_admin or admin).
-        if (method_exists($user, 'hasAnyRole') && $user->hasAnyRole(self::ADMIN_ROLES_ARRAY)) {
+        // Primary check: configurable role-based bypass.
+        // Defaults to ADMIN_ROLES_ARRAY but can be overridden via
+        // config('ui-library.authorization.bypass_roles').
+        $bypassRoles = (array) config(
+            'ui-library.authorization.bypass_roles',
+            self::ADMIN_ROLES_ARRAY
+        );
+
+        if (method_exists($user, 'hasAnyRole') && $user->hasAnyRole($bypassRoles)) {
             return true;
         }
 

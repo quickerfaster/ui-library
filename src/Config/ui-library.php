@@ -605,6 +605,33 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Authorization Configuration
+    |--------------------------------------------------------------------------
+    | Controls the global authorization bypass behaviour.
+    */
+    'authorization' => [
+
+        /*
+        |------------------------------------------------------------------
+        | Bypass Roles
+        |------------------------------------------------------------------
+        | Roles that bypass all permission checks via
+        | AuthorizationService::isBypassAllowed() and the consuming
+        | app's Gate::before callback.
+        |
+        | Default: ['super_admin', 'company_admin']
+        |   - super_admin (platform owner) bypasses everywhere
+        |   - company_admin (client admin) bypasses within their tenant
+        |
+        | Platform staff roles (platform_admin, billing_admin, support_agent)
+        | do NOT bypass — they rely on explicit permissions.
+        */
+        'bypass_roles' => ['super_admin', 'company_admin'],
+
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Multi-Tenancy Configuration
     |--------------------------------------------------------------------------
     | Controls company switcher visibility and access.
@@ -735,9 +762,11 @@ return [
     'role_assignment' => [
         'hierarchy' => [
             'super_admin'    => ['*'],
-            'admin'          => ['admin', 'company_admin', 'hr_manager', 'hr_officer',
-                                 'payroll_officer', 'accountant', 'manager', 'supervisor',
-                                 'recruiter', 'employee'],
+            'platform_admin' => ['support_agent', 'billing_admin', 'company_admin',
+                                 'hr_manager', 'hr_officer', 'payroll_officer',
+                                 'accountant', 'manager', 'supervisor', 'recruiter', 'employee'],
+            'billing_admin'  => ['support_agent'],
+            'support_agent'  => [],
             'company_admin'  => ['company_admin', 'hr_manager', 'hr_officer', 'payroll_officer',
                                  'accountant', 'manager', 'supervisor', 'recruiter', 'employee'],
             'hr_manager'     => ['hr_officer', 'manager', 'supervisor', 'recruiter', 'employee'],

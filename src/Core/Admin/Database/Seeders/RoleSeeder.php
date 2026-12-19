@@ -29,7 +29,31 @@ class RoleSeeder extends Seeder
             Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']);
         }
 
-        // Create roles
+        // Platform-level permissions (for central-domain staff roles)
+        $platformPermissions = [
+            'manage_signup_requests',
+            'manage_demo_requests',
+            'manage_plans',
+            'manage_subscriptions',
+            'manage_invoices',
+            'manage_client_accounts',
+            'manage_devices',
+            'manage_platform_settings',
+            'manage_database_pool',
+            'view_platform_analytics',
+            'initiate_refunds',
+            'approve_refunds',
+            'view_signup_requests',
+            'view_demo_requests',
+            'view_subscriptions',
+            'view_client_accounts',
+        ];
+
+        foreach ($platformPermissions as $permission) {
+            Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'web']);
+        }
+
+        // ── Core roles ──
         $superAdmin = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'web']);
         $superAdmin->givePermissionTo(Permission::all());
 
@@ -44,5 +68,36 @@ class RoleSeeder extends Seeder
 
         $member = Role::firstOrCreate(['name' => 'member', 'guard_name' => 'web']);
         $member->givePermissionTo(['view dashboard']);
+
+        // ── Platform staff roles (central-domain only) ──
+        $platformAdmin = Role::firstOrCreate(['name' => 'platform_admin', 'guard_name' => 'web']);
+        $platformAdmin->givePermissionTo([
+            'manage_signup_requests',
+            'manage_demo_requests',
+            'manage_plans',
+            'manage_subscriptions',
+            'manage_invoices',
+            'manage_client_accounts',
+            'manage_devices',
+            'view_platform_analytics',
+            'initiate_refunds',
+        ]);
+
+        $billingAdmin = Role::firstOrCreate(['name' => 'billing_admin', 'guard_name' => 'web']);
+        $billingAdmin->givePermissionTo([
+            'manage_subscriptions',
+            'manage_invoices',
+            'initiate_refunds',
+            'view_platform_analytics',
+        ]);
+
+        $supportAgent = Role::firstOrCreate(['name' => 'support_agent', 'guard_name' => 'web']);
+        $supportAgent->givePermissionTo([
+            'view_signup_requests',
+            'view_demo_requests',
+            'view_subscriptions',
+            'view_client_accounts',
+            'view_platform_analytics',
+        ]);
     }
 }

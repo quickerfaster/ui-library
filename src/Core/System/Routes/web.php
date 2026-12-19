@@ -2,72 +2,25 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Gate;
-use QuickerFaster\UILibrary\Core\System\Http\Middleware\RequireSuperAdmin;
 
-Route::middleware(['web', 'auth', RequireSuperAdmin::class])->group(function () {
+// ═══════════════════════════════════════════════════════════════════
+// Platform Routes (/system/*)
+//
+// Gated by permission, not role. super_admin retains access via the
+// Gate::before bypass in AppServiceProvider. Platform staff roles
+// (platform_admin, billing_admin, support_agent) have explicit
+// permissions assigned by the library RoleSeeder.
+// ═══════════════════════════════════════════════════════════════════
+
+// ── Analytics & Dashboard (view_platform_analytics) ──────────────
+Route::middleware(['web', 'auth', 'can:view_platform_analytics'])->group(function () {
     Route::get('/system/dashboard', function () {
         return view('qf-core::system.dashboard');
     })->name('system.dashboard');
+});
 
-    Route::get('/system/announcements', function () {
-        return view('qf-core::system.announcements');
-    })->name('system.announcements');
-
-    Route::get('/system/devices', function () {
-        return view('qf-core::system.devices');
-    })->name('system.devices');
-
-    Route::get('/system/settings', function () {
-        return view('qf-core::system.settings');
-    })->name('system.settings');
-
-    // System Settings sub-pages (3-segment URLs not handled by catch-all)
-    Route::get('/system/settings/branding', function () {
-        return view('qf-core::system.settings.branding');
-    })->name('system.settings.branding');
-
-    Route::get('/system/settings/localization', function () {
-        return view('qf-core::system.settings.localization');
-    })->name('system.settings.localization');
-
-    Route::get('/system/settings/email', function () {
-        return view('qf-core::system.settings.email');
-    })->name('system.settings.email');
-
-    Route::get('/system/settings/notifications', function () {
-        return view('qf-core::system.settings.notifications');
-    })->name('system.settings.notifications');
-
-    Route::get('/system/settings/storage', function () {
-        return view('qf-core::system.settings.storage');
-    })->name('system.settings.storage');
-
-    Route::get('/system/settings/security', function () {
-        return view('qf-core::system.settings.security');
-    })->name('system.settings.security');
-
-    Route::get('/system/settings/backups', function () {
-        return view('qf-core::system.settings.backups');
-    })->name('system.settings.backups');
-
-    Route::get('/system/settings/system-logs', function () {
-        return view('qf-core::system.settings.system-logs');
-    })->name('system.settings.system-logs');
-
-    // Setup wizard (module "setup" not in catch-all allowed_modules)
-    Route::get('/setup/wizard', function () {
-        return view('qf-core::system.setup.wizard');
-    })->name('system.setup.wizard');
-
-    Route::get('/system/onboarding', function () {
-        return view('qf-core::system.onboarding');
-    })->name('system.onboarding');
-
-    Route::get('/system/tours', function () {
-        return view('qf-core::system.tours');
-    })->name('system.tours');
-
-    // Signup Requests — review and approve/reject client signups
+// ── Signup & Demo Requests (manage_signup_requests) ─────────────
+Route::middleware(['web', 'auth', 'can:manage_signup_requests'])->group(function () {
     Route::get('/system/signup-requests', function () {
         $status = request('status', 'pending');
         $requests = \App\Models\SignupRequest::with('plan')
@@ -89,6 +42,73 @@ Route::middleware(['web', 'auth', RequireSuperAdmin::class])->group(function () 
         $req->update(['status' => 'rejected']);
         return redirect()->back()->with('success', "{$req->company_name} rejected.");
     });
+});
+
+// ── Devices (manage_devices) ────────────────────────────────────
+Route::middleware(['web', 'auth', 'can:manage_devices'])->group(function () {
+    Route::get('/system/devices', function () {
+        return view('qf-core::system.devices');
+    })->name('system.devices');
+});
+
+// ── Announcements (manage_platform_settings) ────────────────────
+Route::middleware(['web', 'auth', 'can:manage_platform_settings'])->group(function () {
+    Route::get('/system/announcements', function () {
+        return view('qf-core::system.announcements');
+    })->name('system.announcements');
+
+    Route::get('/system/onboarding', function () {
+        return view('qf-core::system.onboarding');
+    })->name('system.onboarding');
+
+    Route::get('/system/tours', function () {
+        return view('qf-core::system.tours');
+    })->name('system.tours');
+
+    // Setup wizard (module "setup" not in catch-all allowed_modules)
+    Route::get('/setup/wizard', function () {
+        return view('qf-core::system.setup.wizard');
+    })->name('system.setup.wizard');
+
+    // ── Settings (manage_platform_settings) ─────────────────────
+    Route::get('/system/settings', function () {
+        return view('qf-core::system.settings');
+    })->name('system.settings');
+
+    Route::get('/system/settings/branding', function () {
+        return view('qf-core::system.settings.branding');
+    })->name('system.settings.branding');
+
+    Route::get('/system/settings/localization', function () {
+        return view('qf-core::system.settings.localization');
+    })->name('system.settings.localization');
+
+    Route::get('/system/settings/email', function () {
+        return view('qf-core::system.settings.email');
+    })->name('system.settings.email');
+
+    Route::get('/system/settings/notifications', function () {
+        return view('qf-core::system.settings.notifications');
+    })->name('system.settings.notifications');
+
+    Route::get('/system/settings/storage', function () {
+        return view('qf-core::system.settings.storage');
+    })->name('system.settings.storage');
+});
+
+// ── Security-Critical Settings (super_admin only) ──────────────
+Route::middleware(['web', 'auth', 'can:manage_platform_settings'])->group(function () {
+    Route::get('/system/settings/security', function () {
+        return view('qf-core::system.settings.security');
+    })->name('system.settings.security');
+
+    Route::get('/system/settings/backups', function () {
+        return view('qf-core::system.settings.backups');
+    })->name('system.settings.backups');
+
+    Route::get('/system/settings/system-logs', function () {
+        return view('qf-core::system.settings.system-logs');
+    })->name('system.settings.system-logs');
 });
 
 // Catch-all route for business modules (loaded LAST by ModuleServiceProvider)
