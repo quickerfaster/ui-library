@@ -111,6 +111,17 @@ Route::middleware(['web', 'auth', 'can:manage_platform_settings'])->group(functi
     })->name('system.settings.system-logs');
 });
 
+// ── Platform Setup (on-demand, idempotent) ─────────────────────
+// Accessible without CLI — runs the same logic as the auto-seed migration.
+Route::middleware(['web', 'auth', 'can:manage_platform_settings'])->group(function () {
+    Route::post('/system/seed-platform-roles', function () {
+        $migration = require app()->databasePath('migrations/2026_12_19_100137_seed_platform_staff_roles.php');
+        $migration->up();
+
+        return redirect()->back()->with('success', 'Platform roles and permissions seeded successfully.');
+    })->name('system.seed-platform-roles');
+});
+
 // Catch-all route for business modules (loaded LAST by ModuleServiceProvider)
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/{module}/{view}/{id?}', function ($module, $view, $id = null) {
