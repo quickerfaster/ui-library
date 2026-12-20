@@ -23,12 +23,18 @@ Route::middleware(['web', 'auth', 'can:view_platform_analytics'])->group(functio
 Route::middleware(['web', 'auth', 'can:manage_signup_requests'])->group(function () {
     Route::get('/system/signup-requests', function () {
         $status = request('status', 'pending');
+        $source = request('source');
+
         $requests = \App\Models\SignupRequest::with('plan')
             ->where('status', $status)
+            ->when($source, fn ($q) => $q->where('source', $source))
             ->latest()
             ->get();
+
         $pendingCount = \App\Models\SignupRequest::where('status', 'pending')->count();
-        return view('admin.signup-requests', compact('requests', 'pendingCount'));
+        $plans = \App\Models\Plan::active()->ordered()->get();
+
+        return view('admin.signup-requests', compact('requests', 'pendingCount', 'plans'));
     })->name('system.signup-requests');
 
     Route::post('/system/signup-requests/{id}/approve', function ($id) {
@@ -41,6 +47,35 @@ Route::middleware(['web', 'auth', 'can:manage_signup_requests'])->group(function
         $req = \App\Models\SignupRequest::findOrFail($id);
         $req->update(['status' => 'rejected']);
         return redirect()->back()->with('success', "{$req->company_name} rejected.");
+    });
+
+    // Convert a demo request into a full signup (sales workflow).
+    // Creates a NEW signup_request (source=signup) pre-filled from the
+    // demo request, dispatches the same ProvisionAccount pipeline, and
+    // marks the demo request as 'converted'.
+    Route::post('/system/signup-requests/{id}/convert', function ($id) {
+        $req = \App\Models\SignupRequest::findOrFail($id);
+
+        if (!$req->isDemo() || $req->status !== 'pending') {
+            return redirect()->back()->with('error', 'Only pending demo requests can be converted.');
+        }
+
+        // Admin chooses the plan; defaults to Professional
+        $planId = request('plan_id')
+            ?: \App\Models\Plan::where('slug', 'professional')->first()?->id
+            ?: \App\Models\Plan::active()->ordered()->first()?->id;
+
+        if (!$planId) {
+            return redirect()->back()->with('error', 'No plans available. Seed plans first.');
+        }
+
+        $password = \Illuminate\Support\Str::random(16);
+        $signup = $req->convertToSignup((int) $planId, $password);
+
+        return redirect()->back()->with('success',
+            "{$req->company_name} converted to signup! Provisioning started. "
+            . "Temporary password: {$password} (share with the client)."
+        );
     });
 });
 
