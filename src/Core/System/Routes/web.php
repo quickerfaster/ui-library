@@ -129,6 +129,14 @@ Route::middleware(['web', 'auth', 'can:manage_database_pool'])->group(function (
         ->name('system.database-pool.add');
 });
 
+// ── Demo Environment Reset (manage_platform_settings) ────────────
+// Web trigger for the demo DB reset — shared cPanel hosting often has no
+// CLI, so `php artisan demo:reset` can't be run there. Dispatches the
+// same ResetDemoDatabase job the weekly schedule uses.
+Route::post('/system/demo/reset', [\App\Http\Controllers\DemoResetController::class, 'reset'])
+    ->middleware(['web', 'auth', 'can:manage_platform_settings'])
+    ->name('system.demo.reset');
+
 // ── Devices (manage_devices) ────────────────────────────────────
 Route::middleware(['web', 'auth', 'can:manage_devices'])->group(function () {
     Route::get('/system/devices', function () {
