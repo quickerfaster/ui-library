@@ -113,6 +113,11 @@ Route::middleware(['web', 'auth', 'can:manage_signup_requests'])->group(function
             . "Temporary password: {$password} (share with the client)."
         );
     });
+
+    // Email a prospect the shared demo environment's access details.
+    // Deliberately manual (Sales-triggered) — the demo login is shared.
+    Route::post('/system/signup-requests/{id}/send-demo-access',
+        [\App\Http\Controllers\DemoAccessController::class, 'send']);
 });
 
 // ── Database Pool (manage_database_pool — super_admin only) ──────
