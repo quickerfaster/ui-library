@@ -79,6 +79,20 @@ Route::middleware(['web', 'auth', 'can:manage_signup_requests'])->group(function
     });
 });
 
+// ── Database Pool (manage_database_pool — super_admin only) ──────
+// cPanel constraint: the MySQL user lacks CREATE DATABASE privilege,
+// so the "add" endpoint only registers databases the admin has already
+// created in cPanel/phpMyAdmin. The page also generates the SQL to run.
+// (Registered here — in the System routes file, BEFORE the catch-all —
+// so /system/database-pool is not swallowed by /{module}/{view}/{id?}.)
+Route::middleware(['web', 'auth', 'can:manage_database_pool'])->group(function () {
+    Route::get('/system/database-pool', [\App\Http\Controllers\DatabasePoolController::class, 'index'])
+        ->name('system.database-pool');
+
+    Route::post('/system/database-pool/add', [\App\Http\Controllers\DatabasePoolController::class, 'add'])
+        ->name('system.database-pool.add');
+});
+
 // ── Devices (manage_devices) ────────────────────────────────────
 Route::middleware(['web', 'auth', 'can:manage_devices'])->group(function () {
     Route::get('/system/devices', function () {
