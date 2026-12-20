@@ -39,6 +39,14 @@ Route::middleware(['web', 'auth', 'can:manage_signup_requests'])->group(function
 
     Route::post('/system/signup-requests/{id}/approve', function ($id) {
         $req = \App\Models\SignupRequest::findOrFail($id);
+
+        // Demo requests have no plan/subdomain/password — they must be
+        // converted into a signup, not approved directly.
+        if ($req->isDemo()) {
+            return redirect()->back()->with('error',
+                'Demo requests must be converted to an account, not approved.');
+        }
+
         \App\Jobs\ProvisionAccount::dispatch($req->id);
         return redirect()->back()->with('success', "{$req->company_name} approved! Provisioning started.");
     });
