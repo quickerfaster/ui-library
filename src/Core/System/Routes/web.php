@@ -25,13 +25,17 @@ Route::middleware(['web', 'auth', 'can:manage_signup_requests'])->group(function
         $status = request('status', 'pending');
         $source = request('source');
 
+        // The "Pending" tab also shows in-flight (processing) requests so
+        // they don't disappear while their queue job runs.
+        $statuses = $status === 'pending' ? ['pending', 'processing'] : [$status];
+
         $requests = \App\Models\SignupRequest::with('plan')
-            ->where('status', $status)
+            ->whereIn('status', $statuses)
             ->when($source, fn ($q) => $q->where('source', $source))
             ->latest()
             ->get();
 
-        $pendingCount = \App\Models\SignupRequest::where('status', 'pending')->count();
+        $pendingCount = \App\Models\SignupRequest::whereIn('status', ['pending', 'processing'])->count();
         $plans = \App\Models\Plan::active()->ordered()->get();
 
         return view('admin.signup-requests', compact('requests', 'pendingCount', 'plans'));
@@ -47,7 +51,18 @@ Route::middleware(['web', 'auth', 'can:manage_signup_requests'])->group(function
                 'Demo requests must be converted to an account, not approved.');
         }
 
-        \App\Jobs\ProvisionAccount::dispatch($req->id);
+        // Atomically claim the request (pending → processing) so a rapid
+        // double-click cannot dispatch ProvisionAccount twice.
+        $claimed = \App\Models\SignupRequest::where('id', $id)
+            ->where('status', 'pending')
+            ->update(['status' => 'processing']);
+
+        if (!$claimed) {
+            return redirect()->back()->with('error',
+                'This request is already being processed.');
+        }
+
+        \App\Jobs\ProvisionAccount::dispatch($id);
         return redirect()->back()->with('success', "{$req->company_name} approved! Provisioning started.");
     });
 
@@ -68,12 +83,25 @@ Route::middleware(['web', 'auth', 'can:manage_signup_requests'])->group(function
             return redirect()->back()->with('error', 'Only pending demo requests can be converted.');
         }
 
+        // Atomically claim the demo request (pending → processing) so a rapid
+        // double-click cannot create two signups / dispatch twice.
+        $claimed = \App\Models\SignupRequest::where('id', $id)
+            ->where('status', 'pending')
+            ->update(['status' => 'processing']);
+
+        if (!$claimed) {
+            return redirect()->back()->with('error',
+                'This request is already being processed.');
+        }
+
         // Admin chooses the plan; defaults to Professional
         $planId = request('plan_id')
             ?: \App\Models\Plan::where('slug', 'professional')->first()?->id
             ?: \App\Models\Plan::active()->ordered()->first()?->id;
 
         if (!$planId) {
+            // Release the claim so the request can be retried once plans exist.
+            $req->update(['status' => 'pending']);
             return redirect()->back()->with('error', 'No plans available. Seed plans first.');
         }
 
